@@ -3,7 +3,7 @@
 window.MelonSite = {
   version: "0.10.0",
   mc: "26.3",
-  launcher: "0.1.1",
+  launcher: "0.2.0",
   cdn: "https://elbengeist.moe/melonmc/cdn",
   repo: "https://github.com/zinedinp/Melon-Client",
   launcherRepo: "https://github.com/zinedinp/Melon-Launcher",
@@ -44,16 +44,19 @@ window.MelonSite = {
     return false;
   };
 
-  /** Fills `site.dl.<system>` from the launcher releases: the newest one built for it. */
-  const downloads = (launchers) => {
+  /** The newest release in `list` built for the CDN folder `folder`. */
+  const newestFor = (list, folder) =>
+    list.filter((r) => r.platforms && folder in r.platforms).sort((a, b) => (newer(a.version, b.version) ? -1 : 1))[0];
+
+  /** Fills `site.dl.<system>`: the newest launcher built for it, and the newest game it can fetch there. */
+  const downloads = (launchers, games) => {
     site.dl = {};
     for (const [key, sys] of Object.entries(systems)) {
-      const built = launchers
-        .filter((r) => r.platforms && sys.folder in r.platforms)
-        .sort((a, b) => (newer(a.version, b.version) ? -1 : 1))[0];
+      const built = newestFor(launchers, sys.folder);
       if (!built) continue;
       const url = `${site.cdn}/launcher/${built.version}/${sys.folder}/${sys.file}`;
-      site.dl[key] = { version: built.version, url, sha: `${url}.sha256`, file: sys.file };
+      const [game, mc] = (newestFor(games, sys.folder)?.version || "").split("+mc");
+      site.dl[key] = { version: built.version, url, sha: `${url}.sha256`, file: sys.file, game, mc };
     }
   };
 
@@ -67,6 +70,8 @@ window.MelonSite = {
     site.launcherSha = dl?.sha || "";
     site.launcherFile = dl?.file || "";
     if (dl) site.launcher = dl.version;
+    site.game = dl?.game || site.version;
+    site.gameMc = dl?.mc || site.mc;
     for (const name of Object.keys(systems).concat("other")) {
       document.documentElement.classList.toggle(`os-${name}`, name === site.os);
     }
@@ -78,8 +83,9 @@ window.MelonSite = {
     document.dispatchEvent(new Event("melon:site"));
   };
 
-  // Until the catalog answers: only the Linux launcher of the fallback version is known.
-  downloads([{ version: site.launcher, platforms: { "linux-x86-64": {} } }]);
+  // Until the catalog answers: the fallback launcher version, built for every system above.
+  const everywhere = Object.fromEntries(Object.values(systems).map((s) => [s.folder, {}]));
+  downloads([{ version: site.launcher, platforms: everywhere }], [{ version: `${site.version}+mc${site.mc}`, platforms: everywhere }]);
   site.choose(detect());
 
   fetch(`${site.cdn}/discover.json`, { cache: "no-cache" })
@@ -92,7 +98,7 @@ window.MelonSite = {
         if (mc) site.mc = mc;
       }
       if (catalog.latest?.launcher) site.launcher = catalog.latest.launcher;
-      downloads(catalog.launcher || []);
+      downloads(catalog.launcher || [], catalog.game || []);
       site.choose(site.os);
     })
     .catch(() => {});

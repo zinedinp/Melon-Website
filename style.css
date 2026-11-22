@@ -374,8 +374,10 @@ body.metro{background:#07204f;background-image:radial-gradient(ellipse 60% 40% a
   .wrap,.metro main{margin-left:16px;margin-right:16px}
   .grid4,.tiles{grid-template-columns:1fr}
   .tile.w2,.tile.h2{grid-column:span 1;grid-row:span 1}
-  .brand span{font-size:22px}
+  .brand{gap:10px}
+  .brand span{font-size:20px;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .brand img{width:40px;height:40px;margin:0}
+  @media (max-width:360px){.brand span{display:none}}
   .fx.xl{font-size:40px}
   .dawn .fx.xl.harvest{font-size:36px}
   .fx.l{font-size:32px}

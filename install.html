@@ -52,7 +52,7 @@
 <li><div class="n">2</div><div><h3 data-i18n="install.check-title"></h3>
 <p data-i18n="install.check-text"></p>
 <p data-os="linux"><code>sha256sum -c melon-launcher.sha256</code></p>
-<p data-os="windows"><code>Get-FileHash melon-launcher.exe</code> <span data-i18n="install.check-windows"></span></p>
+<p data-os="windows"><code>(Get-FileHash melon-launcher.exe).Hash -eq (Get-Content melon-launcher.exe.sha256).Split()[0]</code> <span data-i18n="install.check-windows"></span></p>
 </div></li>
 <li><div class="n">3</div><div><h3 data-i18n="install.start-title"></h3>
 <p data-os="linux"><span data-i18n="install.start-linux"></span> <code>chmod +x melon-launcher</code> <code>./melon-launcher</code></p>
