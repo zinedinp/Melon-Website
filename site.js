@@ -1,17 +1,106 @@
+// Shared data of all pages. The version numbers below are only the fallback: the page reads
+// the release catalog (discover.json) from the CDN, the same one the launcher reads.
 window.MelonSite = {
-  version: "0.9.0",
+  version: "0.10.0",
   mc: "26.3",
   launcher: "0.1.1",
-  // The launcher's platform folder on the CDN; the only one built so far.
-  platform: "linux-x86-64",
   cdn: "https://elbengeist.moe/melonmc/cdn",
   repo: "https://github.com/zinedinp/Melon-Client",
+  launcherRepo: "https://github.com/zinedinp/Melon-Launcher",
 };
-// Direct links to the launcher binary and its checksum.
+
 {
   const site = window.MelonSite;
-  site.launcherUrl = `${site.cdn}/launcher/${site.launcher}/${site.platform}/melon-launcher`;
-  site.launcherSha = `${site.launcherUrl}.sha256`;
+
+  // Systems the site offers a download for: CDN folder and file name, as the launcher names them.
+  const systems = {
+    windows: { folder: "windows-x86-64", file: "melon-launcher.exe", name: "Windows" },
+    linux: { folder: "linux-x86-64", file: "melon-launcher", name: "Linux" },
+  };
+
+  /** The visitor's system: "windows", "linux" or "other" (macOS, phones, ...). `?os=` overrides it. */
+  const detect = () => {
+    const asked = new URLSearchParams(location.search).get("os");
+    if (asked) return asked;
+    const hint = (navigator.userAgentData?.platform || navigator.platform || "").toLowerCase();
+    const agent = navigator.userAgent.toLowerCase();
+    if (/android|iphone|ipad|ipod/.test(agent)) return "other";
+    if (hint.startsWith("win") || agent.includes("windows")) return "windows";
+    if (hint.includes("mac") || agent.includes("mac os")) return "other";
+    if (hint.includes("linux") || agent.includes("linux") || agent.includes("x11")) return "linux";
+    return "other";
+  };
+
+  /** Compares two version strings part by part ("0.10.0" > "0.9.3"). */
+  const newer = (a, b) => {
+    const parts = (v) => v.split(/[.+-]/).map((p) => (/^\d+$/.test(p) ? Number(p) : p));
+    const [x, y] = [parts(a), parts(b)];
+    for (let i = 0; i < Math.max(x.length, y.length); i++) {
+      if (x[i] === y[i]) continue;
+      if (x[i] === undefined) return false;
+      if (y[i] === undefined) return true;
+      return typeof x[i] === "number" && typeof y[i] === "number" ? x[i] > y[i] : String(x[i]) > String(y[i]);
+    }
+    return false;
+  };
+
+  /** Fills `site.dl.<system>` from the launcher releases: the newest one built for it. */
+  const downloads = (launchers) => {
+    site.dl = {};
+    for (const [key, sys] of Object.entries(systems)) {
+      const built = launchers
+        .filter((r) => r.platforms && sys.folder in r.platforms)
+        .sort((a, b) => (newer(a.version, b.version) ? -1 : 1))[0];
+      if (!built) continue;
+      const url = `${site.cdn}/launcher/${built.version}/${sys.folder}/${sys.file}`;
+      site.dl[key] = { version: built.version, url, sha: `${url}.sha256`, file: sys.file };
+    }
+  };
+
+  /** Puts the chosen system's download into the fields the pages use. */
+  site.choose = (os) => {
+    site.os = os in systems ? os : "other";
+    site.osName = systems[site.os]?.name || "";
+    const dl = site.dl?.[site.os];
+    site.available = Boolean(dl);
+    site.launcherUrl = dl?.url || "";
+    site.launcherSha = dl?.sha || "";
+    site.launcherFile = dl?.file || "";
+    if (dl) site.launcher = dl.version;
+    for (const name of Object.keys(systems).concat("other")) {
+      document.documentElement.classList.toggle(`os-${name}`, name === site.os);
+    }
+    document.documentElement.classList.toggle("dl-ready", site.available);
+    document.documentElement.classList.toggle("dl-missing", !site.available);
+    for (const pick of document.querySelectorAll("[data-os-pick]")) {
+      pick.setAttribute("aria-pressed", String(pick.dataset.osPick === site.os));
+    }
+    document.dispatchEvent(new Event("melon:site"));
+  };
+
+  // Until the catalog answers: only the Linux launcher of the fallback version is known.
+  downloads([{ version: site.launcher, platforms: { "linux-x86-64": {} } }]);
+  site.choose(detect());
+
+  fetch(`${site.cdn}/discover.json`, { cache: "no-cache" })
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((catalog) => {
+      // The catalog wins once it lists a release at least as new as the one named above.
+      const [version, mc] = (catalog.latest?.game || "").split("+mc");
+      if (version && !newer(site.version, version)) {
+        site.version = version;
+        if (mc) site.mc = mc;
+      }
+      if (catalog.latest?.launcher) site.launcher = catalog.latest.launcher;
+      downloads(catalog.launcher || []);
+      site.choose(site.os);
+    })
+    .catch(() => {});
+
+  document.addEventListener("click", (e) => {
+    const pick = e.target.closest("[data-os-pick]");
+    if (pick) site.choose(pick.dataset.osPick);
+  });
 }
 
 document.querySelectorAll(".nav .menu").forEach((btn) => {

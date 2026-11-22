@@ -17,11 +17,13 @@
   const fill = (s) => s.replace(/\{(\w+)\}/g, (m, k) => (k in site ? site[k] : m));
   const text = (lang, key) => fill(langs[lang]?.[key] ?? langs[base]?.[key] ?? key);
 
+  let current = base;
   const apply = (lang) => {
+    current = lang;
     root.lang = lang;
     for (const el of document.querySelectorAll("[data-i18n]")) {
       el.textContent = text(lang, el.dataset.i18n);
-      // Die Leuchtschrift zeichnet ihre Kontur aus data-t.
+      // The glowing headline draws its outline from data-t.
       const fx = el.parentElement;
       if (fx && fx.classList.contains("fx")) fx.dataset.t = el.textContent;
     }
@@ -36,6 +38,7 @@
     }
     for (const el of document.querySelectorAll("[data-site]")) {
       if (site[el.dataset.site]) el.href = site[el.dataset.site];
+      if (el.hasAttribute("download") && site.launcherFile) el.setAttribute("download", site.launcherFile);
     }
     for (const a of document.querySelectorAll(".lang a")) {
       if (a.dataset.lang === lang) a.setAttribute("aria-current", "true");
@@ -63,4 +66,6 @@
 
   switcher();
   apply(initial());
+  // The release catalog arrived, or another system was picked: fill the texts again.
+  document.addEventListener("melon:site", () => apply(current));
 })();

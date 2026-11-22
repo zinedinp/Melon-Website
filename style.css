@@ -1,4 +1,4 @@
-/* MelonMC – Frutiger Aero × Voxel × Crystal. Nur CSS/HTML. Raster: 8px (--u). */
+/* MelonMC – Frutiger Aero × Voxel × Crystal. CSS and HTML only. Grid: 8px (--u). */
 
 @font-face{font-family:"Neue Frutiger World";src:url(fonts/NeueFrutigerWorld-Light.woff2) format("woff2");font-weight:300;font-display:swap}
 @font-face{font-family:"Neue Frutiger World";src:url(fonts/NeueFrutigerWorld-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -22,7 +22,7 @@ a{color:inherit;text-decoration:none}
 h1,h2,h3,p,ul,ol{margin:0}
 ul,ol{padding:0;list-style:none}
 
-/* ---------- Highlight-Text: hell-gruenlich -> sanftes Blau, Navy-Kontur, Glow ---------- */
+/* ---------- Highlight text: pale green -> soft blue, navy outline, glow ---------- */
 .fx{position:relative;display:block;font-weight:900;text-transform:uppercase;line-height:1.02;letter-spacing:.02em;
     filter:drop-shadow(0 0 14px rgba(90,168,255,.75)) drop-shadow(0 4px 0 rgba(5,20,70,.55))}
 .fx::before{content:attr(data-t);position:absolute;inset:0;color:var(--navy);-webkit-text-stroke:14px var(--navy);z-index:0;pointer-events:none}
@@ -32,7 +32,7 @@ ul,ol{padding:0;list-style:none}
 .fx.m{font-size:40px;font-weight:800}
 .hl{background:linear-gradient(180deg,var(--hl1),var(--hl2) 50%,var(--hl3));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
 
-/* ---------- Navigation (immer sichtbar, CTA inklusive) ---------- */
+/* ---------- Navigation (always visible, download button included) ---------- */
 .nav{position:fixed;inset:0 0 auto 0;height:80px;z-index:50;display:flex;align-items:center;gap:20px;padding:0 32px;
   background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(160,215,255,.28) 50%,rgba(40,120,220,.35) 50%,rgba(20,80,180,.45));
   border-bottom:2px solid rgba(255,255,255,.7);box-shadow:0 4px 0 rgba(10,42,107,.35),0 8px 24px rgba(10,42,107,.35);
@@ -61,7 +61,7 @@ body.nav-open .nav .menu i{background:transparent;box-shadow:none}
 body.nav-open .nav .menu i::before{top:0;rotate:45deg}
 body.nav-open .nav .menu i::after{top:0;rotate:-45deg}
 
-/* ---------- Buttons (Aero-Glas + Glanzkante) ---------- */
+/* ---------- Buttons (Aero glass with a gloss edge) ---------- */
 .btns{display:flex;gap:24px;flex-wrap:wrap}
 .btn{position:relative;display:inline-flex;align-items:center;gap:16px;padding:20px 40px;font:800 24px/1 var(--font);text-transform:uppercase;letter-spacing:.06em;color:#fff;
   border-radius:16px;border:3px solid #0a4a1c;text-shadow:0 2px 0 rgba(0,40,10,.7);
@@ -77,7 +77,7 @@ body.nav-open .nav .menu i::after{top:0;rotate:-45deg}
 .btn .tri{width:0;height:0;border:10px solid transparent;border-left:16px solid #fff;border-right:0;filter:drop-shadow(0 2px 0 #0a4a1c)}
 @keyframes pulse{50%{filter:brightness(1.12) saturate(1.2)}}
 
-/* ---------- Kapitel-Grundlage ---------- */
+/* ---------- Chapter base ---------- */
 .chapter{position:relative;padding:176px 0 160px;overflow:hidden}
 .wrap{position:relative;width:1280px;margin:0 auto;z-index:2}
 .tag{display:inline-flex;align-items:center;gap:16px;margin-bottom:24px;padding:8px 24px 8px 16px;font-weight:700;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:#fff;
@@ -85,7 +85,7 @@ body.nav-open .nav .menu i::after{top:0;rotate:-45deg}
 .tag b{display:block;width:16px;height:16px;background:var(--grass-hi);transform:rotate(45deg);box-shadow:0 0 12px var(--grass-hi),0 0 0 2px var(--navy)}
 .lead{font-size:24px;font-weight:500;max-width:640px;margin:32px 0 48px;text-shadow:0 2px 0 rgba(5,20,70,.55)}
 
-/* ---------- Kapitel I – Himmel ---------- */
+/* ---------- Chapter I – sky ---------- */
 .sky{min-height:100vh;padding:176px 0 200px;
   background:radial-gradient(circle at 12% 8%,#fff 0,rgba(255,255,255,.9) 6%,rgba(255,255,255,0) 28%),
              radial-gradient(ellipse 60% 30% at 70% 100%,#e8fbff 0,rgba(232,251,255,0) 70%),
@@ -95,28 +95,27 @@ body.nav-open .nav .menu i::after{top:0;rotate:-45deg}
 .flare{position:absolute;left:-160px;top:-160px;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,220,.95) 0,rgba(255,255,200,.4) 30%,rgba(255,255,255,0) 65%);z-index:1;animation:breathe 8s ease-in-out infinite}
 @keyframes breathe{50%{transform:scale(1.12);opacity:.85}}
 
-/* Voxel-Wolken: Stufenpolygone, 24px-Raster */
+/* Voxel clouds: stepped polygons on a 24px grid */
 .cloud{position:absolute;z-index:1;height:96px;background:linear-gradient(180deg,#fff 0,#fff 55%,#cfe9ff 100%);
   clip-path:polygon(0 100%,0 72px,48px 72px,48px 48px,96px 48px,96px 24px,168px 24px,168px 0,264px 0,264px 24px,312px 24px,312px 48px,384px 48px,384px 72px,432px 72px,432px 100%);
   width:432px;filter:drop-shadow(0 8px 0 rgba(120,180,240,.5));animation:drift 60s linear infinite}
 .cloud.c1{top:18%;left:42%}.cloud.c2{top:62%;left:-8%;transform:scale(.75);animation-duration:80s;animation-delay:-20s}.cloud.c3{top:34%;left:78%;transform:scale(.55);animation-duration:70s;animation-delay:-35s}
 @keyframes drift{0%{translate:-120px 0}50%{translate:120px 0}100%{translate:-120px 0}}
 
-/* Bokeh-Blasen (Aero) */
+/* Bokeh bubbles (Aero) */
 .bub{position:absolute;border-radius:50%;z-index:6;cursor:pointer;border:2px solid rgba(255,255,255,.85);
   background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.95) 0 8%,rgba(255,255,255,0) 22%),
              radial-gradient(circle at 50% 50%,rgba(160,225,255,.05) 55%,rgba(255,255,255,.55) 100%);
   box-shadow:inset 0 -12px 24px rgba(40,160,255,.35),0 0 24px rgba(255,255,255,.4);
   animation:float var(--d,9s) ease-in-out infinite var(--dl,0s);
-  /* Loslassen: federt mit Ueberschwingen unter 1 zurueck (kleiner) und gleitet langsam heim */
+  /* On release: springs back past 1 (smaller) and glides home slowly */
   transition:scale .7s cubic-bezier(.3,2.2,.5,1),transform 1.4s cubic-bezier(.2,.9,.2,1)}
 .bub:nth-of-type(2n){--d:12s;--dl:-4s}
-/* Druck auf die Blase selbst: waechst und huscht kurz davon */
+/* Pressing the bubble: it grows and darts away for a moment */
 .bub:active{scale:1.25;transform:translate(var(--zx,20px),-48px);transition:scale .12s ease-out,transform .25s ease-out}
 .bub:nth-of-type(2n):active{--zx:-24px}
 @keyframes float{50%{translate:0 -32px}}
 
-/* Der Melonenwuerfel steht in melon-cube.css. */
 .glint{position:absolute;inset:0;z-index:4;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%) 0 0/300% 100%;pointer-events:none;mix-blend-mode:soft-light;animation:glint 7s ease-in-out infinite}
 @keyframes glint{from{background-position:120% 0}to{background-position:-120% 0}}
 
@@ -125,7 +124,7 @@ body.nav-open .nav .menu i::after{top:0;rotate:-45deg}
 .hint::after{content:"";width:16px;height:16px;border:solid var(--navy);border-width:0 4px 4px 0;rotate:45deg;margin-top:8px;animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{translate:0 8px}}
 
-/* ---------- Grenzen zwischen Kapiteln (SVG-Masken, 8px-Raster) ---------- */
+/* ---------- Edges between chapters (SVG masks, 8px grid) ---------- */
 .edge{position:relative;height:96px;margin-top:-96px;z-index:4;pointer-events:none;
   --mask:none;--w:384px}
 .edge::before,.edge::after{content:"";position:absolute;left:0;right:0;height:96px;
@@ -142,7 +141,7 @@ body.nav-open .nav .menu i::after{top:0;rotate:-45deg}
   --body:#ffe7a0;
   --mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='96'%3E%3Cpath d='M0 96V56L24 40L40 72L72 8L104 64L128 32L160 80L184 24L216 64L240 40L256 56V96Z'/%3E%3C/svg%3E")}
 
-/* ---------- Kapitel II – Lagune ---------- */
+/* ---------- Chapter II – lagoon ---------- */
 .lagoon{background:linear-gradient(180deg,#6b4423 0,#5a3a22 72px,#0b6fa8 360px,#12c8e0 70%,#6fe8e8 100%);padding-top:232px}
 .lagoon::before{content:"";position:absolute;inset:0;z-index:0;background:
   radial-gradient(ellipse 40% 12% at 20% 40%,rgba(255,255,255,.35),transparent),
@@ -151,7 +150,7 @@ body.nav-open .nav .menu i::after{top:0;rotate:-45deg}
 .path{position:absolute;left:64px;top:0;bottom:0;width:8px;z-index:1;background:repeating-linear-gradient(180deg,rgba(255,255,255,.75) 0 16px,transparent 16px 40px)}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:64px}
 
-/* Final-Fantasy-Menuefenster */
+/* Final Fantasy style menu windows */
 .win{position:relative;padding:32px 28px 36px;border:4px solid #eaf4ff;border-radius:16px;
   background:linear-gradient(180deg,#3d86f2 0,#1b4fc4 45%,#0d2f8c 100%);
   box-shadow:0 0 0 4px var(--navy),inset 0 0 0 3px #0a2a6b,inset 0 6px 0 rgba(255,255,255,.28),0 20px 0 -4px rgba(5,20,70,.35),0 0 40px rgba(120,200,255,.45);transition:transform .15s}
@@ -164,7 +163,7 @@ body.nav-open .nav .menu i::after{top:0;rotate:-45deg}
 .win svg *{stroke:var(--navy);stroke-width:6;stroke-linejoin:round;paint-order:stroke;fill:url(#hl)}
 .win svg .ln{fill:none;stroke:#eaffe0;stroke-width:3}
 
-/* ---------- Kapitel III – Kristallhoehle ---------- */
+/* ---------- Chapter III – crystal cave ---------- */
 .cave{background:radial-gradient(ellipse 50% 40% at 80% 20%,rgba(138,107,255,.55),transparent),radial-gradient(ellipse 40% 40% at 10% 90%,rgba(18,214,224,.35),transparent),linear-gradient(180deg,#0b4fa8 0,#0a2a6b 18%,#1a1260 60%,#2a1470 100%)}
 .cave .wrap{display:grid;grid-template-columns:1fr 560px;gap:96px;align-items:center}
 .quest li{position:relative;display:grid;grid-template-columns:72px 1fr;gap:24px;padding:24px;margin-bottom:24px;border:3px solid rgba(255,255,255,.55);border-radius:12px;background:linear-gradient(90deg,rgba(255,255,255,.18),rgba(255,255,255,.04));transition:transform .15s,border-color .15s}
@@ -174,7 +173,7 @@ body.nav-open .nav .menu i::after{top:0;rotate:-45deg}
 .quest h3{font-weight:900;font-size:26px;text-transform:uppercase;letter-spacing:.04em}
 .quest p{font-size:18px;color:#cfe0ff}
 .quest code{font:500 16px ui-monospace,monospace;background:rgba(0,0,0,.35);padding:2px 8px;border-radius:4px;color:var(--grass-hi)}
-/* grosser Kristall: SVG-Silhouette als Maske, Verlauf fuellt */
+/* Big crystal: an SVG silhouette as mask, filled with a gradient */
 .gem{position:relative;height:560px}
 .gem i{position:absolute;inset:0;
   -webkit-mask:var(--g) center/contain no-repeat;mask:var(--g) center/contain no-repeat;
@@ -184,7 +183,7 @@ body.nav-open .nav .menu i::after{top:0;rotate:-45deg}
 .gem svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round;filter:drop-shadow(0 0 8px #fff)}
 @keyframes shimmer{to{background-position:-200% 0}}
 
-/* ---------- Kapitel IV – Sonnenaufgang / CTA ---------- */
+/* ---------- Chapter IV – sunrise / call to action ---------- */
 .dawn{text-align:center;background:linear-gradient(180deg,#ffe7a0 0,#ffc86b 30%,#ff9a6b 60%,#ff6b9a 100%);padding-top:232px;padding-bottom:0;color:#fff}
 .dawn::before{content:"";position:absolute;left:50%;top:40%;width:1200px;height:1200px;margin:-600px;background:repeating-conic-gradient(rgba(255,255,255,.22) 0 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 65%);mask:radial-gradient(circle,#000 0,transparent 65%);animation:rot 80s linear infinite}
 @keyframes rot{to{rotate:360deg}}
@@ -198,14 +197,14 @@ body.nav-open .nav .menu i::after{top:0;rotate:-45deg}
 .foot small{margin-left:auto;max-width:520px;opacity:.8}
 
 /* ======================================================================
-   UNTERSEITEN: Frutiger Black + Metro (flache Kacheln, Aero-Glanzkante)
+   SUBPAGES: Frutiger Black + Metro (flat tiles, Aero gloss edge)
    ====================================================================== */
 body.metro{background:#07204f;background-image:radial-gradient(ellipse 60% 40% at 85% 0,rgba(47,155,255,.55),transparent),radial-gradient(ellipse 50% 40% at 0 100%,rgba(18,214,224,.3),transparent)}
 .metro main{width:1280px;margin:0 auto;padding:152px 0 96px}
 .metro h1{font-weight:900;font-size:96px;line-height:.95;text-transform:uppercase;letter-spacing:-.01em;color:#fff}
 .metro h1 small{display:block;font-weight:300;font-size:32px;letter-spacing:.02em;text-transform:none;color:var(--hl3);margin-top:16px}
 .metro .sub{font-weight:300;font-size:28px;max-width:760px;margin:24px 0 56px;color:#d9ecff}
-.tiles{display:grid;grid-template-columns:repeat(4,296px);grid-auto-rows:296px;gap:8px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:296px;gap:8px}
 .tile{position:relative;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;color:#fff;transition:transform .12s}
 .tile::before{content:"";position:absolute;inset:0 0 50% 0;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.04))}
 .tile:hover{transform:scale(1.03);z-index:2;outline:4px solid rgba(255,255,255,.85)}
@@ -224,14 +223,14 @@ body.metro{background:#07204f;background-image:radial-gradient(ellipse 60% 40% a
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* Sprungziel unter fester Navigation */
+/* Jump targets below the fixed navigation */
 :target{scroll-margin-top:0}
 .note{display:inline-flex;gap:16px;align-items:center;max-width:640px;margin-top:40px;padding:16px 24px 16px 16px;font-size:18px;line-height:1.45;font-weight:500;color:#fff;
   border:2px solid rgba(255,255,255,.85);border-radius:12px;box-shadow:0 0 0 3px var(--navy),0 8px 24px rgba(5,20,70,.35);
   background:linear-gradient(180deg,rgba(40,90,190,.92) 0,rgba(14,46,130,.94) 50%,rgba(10,32,96,.96) 100%)}
 .note::before{content:"!";flex:none;display:grid;place-items:center;width:40px;height:40px;font-weight:950;font-size:24px;color:var(--navy);background:linear-gradient(180deg,var(--hl1),var(--hl3));clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 .note b{color:var(--hl2)}
-/* Listen auf der Features-Seite */
+/* Lists on the features page */
 .metro h2.sec{font-weight:900;font-size:48px;text-transform:uppercase;margin:96px 0 32px;color:#fff}
 .metro h2.sec small{font-weight:300;font-size:24px;text-transform:none;color:var(--hl3);margin-left:16px}
 .list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
@@ -245,7 +244,66 @@ body.metro{background:#07204f;background-image:radial-gradient(ellipse 60% 40% a
 .list p.usp b::before{content:"★ "}
 .list p{font-weight:300;font-size:18px;line-height:1.4;color:#d9ecff}
 
-/* Links im Fliesstext (z.B. Pumpkin) */
+/* ---------- Subpages: system choice, download card, step rail, section jumps ---------- */
+.os-pick{display:inline-flex;align-items:center;gap:8px;padding:6px;margin:0 0 24px;border-radius:14px;border:2px solid rgba(255,255,255,.5);background:rgba(10,42,107,.45)}
+.os-pick>span{padding:0 10px 0 8px;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.12em;color:var(--hl3)}
+.os-pick button{appearance:none;cursor:pointer;padding:8px 18px;border:0;border-radius:10px;font:800 17px/1 var(--font);letter-spacing:.04em;color:#fff;background:transparent}
+.os-pick button:hover{background:rgba(255,255,255,.18)}
+.os-pick button[aria-pressed=true]{background:linear-gradient(180deg,#d6ff9a,#5fd13a);color:#0a4a1c;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+
+.hero-dl{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;padding:40px 48px;border-radius:20px;color:#fff;
+  border:3px solid rgba(255,255,255,.85);
+  background:linear-gradient(135deg,#5fd13a 0,#2e8b2a 55%,#1e6b2a 100%);
+  box-shadow:0 0 0 4px var(--navy),inset 0 4px 0 rgba(255,255,255,.35),0 24px 48px rgba(5,20,70,.45)}
+.hero-dl .kicker{display:inline-block;margin-bottom:12px;padding:4px 12px;border-radius:6px;font-weight:800;font-size:14px;letter-spacing:.16em;text-transform:uppercase;background:rgba(10,42,107,.45)}
+.hero-dl h2{font-weight:900;font-size:44px;line-height:1.05;text-transform:uppercase;text-shadow:0 2px 0 rgba(0,40,10,.5)}
+.hero-dl p{margin-top:12px;font-size:20px;max-width:640px;color:#f0ffe8}
+.hero-dl .meta{font-size:16px;opacity:.9}
+.hero-dl .meta a{text-decoration:underline 2px;text-underline-offset:3px;font-weight:700}
+.hero-dl-action{display:flex;flex-direction:column;gap:16px;align-items:stretch}
+.hero-dl .btn{justify-content:center}
+.dl-ready .when-missing,.dl-missing .when-ready{display:none!important}
+.dl-missing .hero-dl.os-aware{background:linear-gradient(135deg,#3d86f2 0,#1b4fc4 55%,#0d2f8c 100%)}
+
+/* Parts for one system only: shown for the system chosen above. */
+[data-os]{display:none}
+.os-windows [data-os~=windows],.os-linux [data-os~=linux],.os-other [data-os~=other]{display:block}
+
+/* Numbered steps on one rail, read top to bottom */
+.steps{position:relative;display:grid;gap:8px}
+.steps::before{content:"";position:absolute;left:34px;top:40px;bottom:40px;width:4px;border-radius:2px;background:linear-gradient(180deg,var(--grass-hi),var(--hl3))}
+.steps li{position:relative;display:grid;grid-template-columns:72px 1fr;gap:24px;align-items:start}
+.steps .n{position:relative;z-index:1;width:72px;height:72px;display:grid;place-items:center;font-weight:950;font-size:34px;color:var(--navy);background:linear-gradient(135deg,var(--hl1),var(--hl3));clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.steps li>div:last-child{padding:16px 24px 20px;border-radius:12px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.14);transition:border-color .15s}
+.steps li:hover>div:last-child{border-color:var(--grass-hi)}
+.steps h3{font-weight:900;font-size:24px;text-transform:uppercase;letter-spacing:.03em}
+.steps p{margin-top:6px;font-weight:300;font-size:19px;line-height:1.45;color:#d9ecff;max-width:860px}
+.steps code{display:inline-block;margin:4px 6px 0 0;font:500 16px ui-monospace,monospace;background:rgba(0,0,0,.35);padding:4px 10px;border-radius:6px;color:var(--grass-hi);word-break:break-all}
+
+/* Section jumps on the features page, staying under the navigation */
+.jump{position:sticky;top:88px;z-index:20;display:flex;flex-wrap:wrap;gap:8px;margin:64px 0 0;padding:10px;border-radius:14px;background:rgba(7,32,79,.85);border:2px solid rgba(255,255,255,.25);backdrop-filter:blur(10px)}
+.jump a{padding:8px 16px;border-radius:10px;font-weight:800;font-size:16px;text-transform:uppercase;letter-spacing:.06em;color:#fff;background:rgba(255,255,255,.1)}
+.jump a:hover{background:linear-gradient(180deg,#d6ff9a,#5fd13a);color:#0a4a1c}
+.metro h2.sec{scroll-margin-top:176px}
+
+@media (max-width:900px){
+  .hero-dl{grid-template-columns:1fr;gap:24px;padding:28px}
+  .hero-dl h2{font-size:32px}
+  .jump{position:static;margin-top:48px}
+  .metro h2.sec{scroll-margin-top:96px}
+}
+@media (max-width:640px){
+  .os-pick{flex-wrap:wrap}
+  .steps::before{left:26px}
+  .steps li{grid-template-columns:56px 1fr;gap:12px}
+  .steps .n{width:56px;height:56px;font-size:26px}
+  .steps h3{font-size:20px}
+  .steps p{font-size:17px}
+  .hero-dl{padding:20px}
+  .hero-dl h2{font-size:26px}
+}
+
+/* Links in running text (Pumpkin, for example) */
 .win p a,.tile p a,.list p a{color:var(--hl2);font-weight:700;text-decoration:underline 2px;text-underline-offset:3px}
 .tile p a,.list p a{color:#fff}
 .win p a:hover,.tile p a:hover,.list p a:hover{color:var(--hl1)}
@@ -255,14 +313,13 @@ body.metro{background:#07204f;background-image:radial-gradient(ellipse 60% 40% a
   .quest li:hover::before,.win:hover h3::before{content:none}
 }
 
-/* ---------- Schmale Schirme: derselbe Aero-Look, fliessendes Raster ---------- */
+/* ---------- Narrow screens: the same Aero look on a fluid grid ---------- */
 @media (max-width:1279px){
   body{min-width:0}
   .wrap,.metro main{width:auto;max-width:1280px;margin-left:24px;margin-right:24px}
   .metro main{padding-left:0;padding-right:0}
   .tiles{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(220px,auto)}
   .sky .wrap{grid-template-columns:1fr;gap:24px}
-  .stage{height:400px}
   .cave .wrap{grid-template-columns:1fr;gap:40px}
   .gem{height:360px;max-width:280px;margin:0 auto}
   .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -329,7 +386,6 @@ body.metro{background:#07204f;background-image:radial-gradient(ellipse 60% 40% a
   .tile h2,.tile.cta h2,.tile.cta.w2 h2{font-size:26px}
   .tile .g{font-size:72px;top:4px;right:8px}
   .tile{padding:20px;min-height:180px}
-  .stage{height:240px}
   .gem{display:none}
   .win{padding:24px 20px}
   .quest li{grid-template-columns:56px 1fr;padding:16px;gap:16px}
