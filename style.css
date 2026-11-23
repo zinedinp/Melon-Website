@@ -263,6 +263,10 @@ body.metro{background:#07204f;background-image:radial-gradient(ellipse 60% 40% a
 .hero-dl-action{display:flex;flex-direction:column;gap:16px;align-items:stretch}
 .hero-dl .btn{justify-content:center}
 .dl-ready .when-missing,.dl-missing .when-ready{display:none!important}
+/* Catalog state: values from it stay invisible while it loads and vanish if it cannot be reached. */
+.cat-wait .needs-cat{visibility:hidden}
+.cat-fail .needs-cat,.cat-fail .not-offline,.when-offline{display:none!important}
+.cat-fail .when-offline{display:block!important}
 .dl-missing .hero-dl.os-aware{background:linear-gradient(135deg,#3d86f2 0,#1b4fc4 55%,#0d2f8c 100%)}
 
 /* Parts for one system only: shown for the system chosen above. */

@@ -1,9 +1,7 @@
-// Shared data of all pages. The version numbers below are only the fallback: the page reads
-// the release catalog (discover.json) from the CDN, the same one the launcher reads.
+// Shared data of all pages. Versions and downloads come only from the release catalog
+// (discover.json) on the CDN, the same one the launcher reads, so a new release shows up here
+// as soon as it is in the catalog.
 window.MelonSite = {
-  version: "0.10.0",
-  mc: "26.3",
-  launcher: "0.2.0",
   cdn: "https://elbengeist.moe/melonmc/cdn",
   repo: "https://github.com/zinedinp/Melon-Client",
   launcherRepo: "https://github.com/zinedinp/Melon-Launcher",
@@ -11,6 +9,7 @@ window.MelonSite = {
 
 {
   const site = window.MelonSite;
+  const root = document.documentElement;
 
   // Systems the site offers a download for: CDN folder and file name, as the launcher names them.
   const systems = {
@@ -44,64 +43,67 @@ window.MelonSite = {
     return false;
   };
 
-  /** The newest release in `list` built for the CDN folder `folder`. */
-  const newestFor = (list, folder) =>
-    list.filter((r) => r.platforms && folder in r.platforms).sort((a, b) => (newer(a.version, b.version) ? -1 : 1))[0];
+  /** The newest release in `list`, only among those built for `folder` when it is given. */
+  const newest = (list, folder) =>
+    list
+      .filter((r) => r.version && (!folder || (r.platforms && folder in r.platforms)))
+      .sort((a, b) => (newer(a.version, b.version) ? -1 : 1))[0];
 
-  /** Fills `site.dl.<system>`: the newest launcher built for it, and the newest game it can fetch there. */
-  const downloads = (launchers, games) => {
-    site.dl = {};
-    for (const [key, sys] of Object.entries(systems)) {
-      const built = newestFor(launchers, sys.folder);
-      if (!built) continue;
-      const url = `${site.cdn}/launcher/${built.version}/${sys.folder}/${sys.file}`;
-      const [game, mc] = (newestFor(games, sys.folder)?.version || "").split("+mc");
-      site.dl[key] = { version: built.version, url, sha: `${url}.sha256`, file: sys.file, game, mc };
-    }
+  /** Splits "0.10.0+mc26.3" into the game version and the Minecraft version. */
+  const game = (version) => (version || "").split("+mc");
+
+  /** Catalog state as a class on <html>: "cat-wait", "cat-ok" or "cat-fail". */
+  const state = (name) => {
+    for (const s of ["cat-wait", "cat-ok", "cat-fail"]) root.classList.toggle(s, s === name);
   };
+
+  site.dl = {};
 
   /** Puts the chosen system's download into the fields the pages use. */
   site.choose = (os) => {
     site.os = os in systems ? os : "other";
     site.osName = systems[site.os]?.name || "";
-    const dl = site.dl?.[site.os];
-    site.available = Boolean(dl);
+    const dl = site.dl[site.os];
+    // While the catalog loads, assume the known systems have a download, so nothing flickers.
+    site.available = root.classList.contains("cat-wait") ? site.os in systems : Boolean(dl);
     site.launcherUrl = dl?.url || "";
     site.launcherSha = dl?.sha || "";
     site.launcherFile = dl?.file || "";
-    if (dl) site.launcher = dl.version;
-    site.game = dl?.game || site.version;
-    site.gameMc = dl?.mc || site.mc;
+    site.launcher = dl?.version || site.latestLauncher || "";
+    site.game = dl?.game || site.version || "";
+    site.gameMc = dl?.mc || site.mc || "";
     for (const name of Object.keys(systems).concat("other")) {
-      document.documentElement.classList.toggle(`os-${name}`, name === site.os);
+      root.classList.toggle(`os-${name}`, name === site.os);
     }
-    document.documentElement.classList.toggle("dl-ready", site.available);
-    document.documentElement.classList.toggle("dl-missing", !site.available);
+    root.classList.toggle("dl-ready", site.available);
+    root.classList.toggle("dl-missing", !site.available);
     for (const pick of document.querySelectorAll("[data-os-pick]")) {
       pick.setAttribute("aria-pressed", String(pick.dataset.osPick === site.os));
     }
     document.dispatchEvent(new Event("melon:site"));
   };
 
-  // Until the catalog answers: the fallback launcher version, built for every system above.
-  const everywhere = Object.fromEntries(Object.values(systems).map((s) => [s.folder, {}]));
-  downloads([{ version: site.launcher, platforms: everywhere }], [{ version: `${site.version}+mc${site.mc}`, platforms: everywhere }]);
+  state("cat-wait");
   site.choose(detect());
 
   fetch(`${site.cdn}/discover.json`, { cache: "no-cache" })
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
     .then((catalog) => {
-      // The catalog wins once it lists a release at least as new as the one named above.
-      const [version, mc] = (catalog.latest?.game || "").split("+mc");
-      if (version && !newer(site.version, version)) {
-        site.version = version;
-        if (mc) site.mc = mc;
+      const games = catalog.game || [];
+      const launchers = catalog.launcher || [];
+      [site.version, site.mc] = game(catalog.latest?.game || newest(games)?.version);
+      site.latestLauncher = catalog.latest?.launcher || newest(launchers)?.version || "";
+      for (const [key, sys] of Object.entries(systems)) {
+        const built = newest(launchers, sys.folder);
+        if (!built) continue;
+        const url = `${site.cdn}/launcher/${built.version}/${sys.folder}/${sys.file}`;
+        const [version, mc] = game(newest(games, sys.folder)?.version);
+        site.dl[key] = { version: built.version, url, sha: `${url}.sha256`, file: sys.file, game: version, mc };
       }
-      if (catalog.latest?.launcher) site.launcher = catalog.latest.launcher;
-      downloads(catalog.launcher || [], catalog.game || []);
-      site.choose(site.os);
+      state("cat-ok");
     })
-    .catch(() => {});
+    .catch(() => state("cat-fail"))
+    .finally(() => site.choose(site.os));
 
   document.addEventListener("click", (e) => {
     const pick = e.target.closest("[data-os-pick]");
