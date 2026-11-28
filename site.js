@@ -5,6 +5,7 @@ window.MelonSite = {
   cdn: "https://elbengeist.moe/melonmc/cdn",
   repo: "https://github.com/zinedinp/Melon-Client",
   launcherRepo: "https://github.com/zinedinp/Melon-Launcher",
+  discord: "https://discord.gg/xS4E9DeWqD",
 };
 
 {

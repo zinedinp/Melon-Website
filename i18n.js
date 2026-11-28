@@ -33,6 +33,9 @@
     for (const el of document.querySelectorAll("[data-i18n-content]")) {
       el.setAttribute("content", text(lang, el.dataset.i18nContent));
     }
+    for (const el of document.querySelectorAll("[data-i18n-alt]")) {
+      el.setAttribute("alt", text(lang, el.dataset.i18nAlt));
+    }
     for (const el of document.querySelectorAll("[data-i18n-aria]")) {
       el.setAttribute("aria-label", text(lang, el.dataset.i18nAria));
     }

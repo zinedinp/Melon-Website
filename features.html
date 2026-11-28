@@ -3,8 +3,24 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title data-i18n="features.features-melonmc"></title>
-<meta content="" data-i18n-content="features.a-work-that-grows" name="description"/>
+<title data-i18n="features.title">Features · MelonMC</title>
+<meta content="Was MelonMC heute kann, was es anders macht und was als Nächstes kommt. Erst steht da, was du davon hast, darunter für Neugierige, wie es funktioniert." data-i18n-content="features.sub" name="description"/>
+<link href="https://elbengeist.moe/melonmc/features.html" rel="canonical"/>
+<link href="https://elbengeist.moe/melonmc/features.html" hreflang="de" rel="alternate"/>
+<link href="https://elbengeist.moe/melonmc/features.html?lang=en" hreflang="en" rel="alternate"/>
+<meta content="MelonMC" property="og:site_name"/>
+<meta content="website" property="og:type"/>
+<meta content="Features · MelonMC" property="og:title"/>
+<meta content="Was MelonMC heute kann, was es anders macht und was als Nächstes kommt. Erst steht da, was du davon hast, darunter für Neugierige, wie es funktioniert." property="og:description"/>
+<meta content="https://elbengeist.moe/melonmc/features.html" property="og:url"/>
+<meta content="https://elbengeist.moe/melonmc/img/og.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="MelonMC: ein Fluss zwischen Wäldern, gerendert in 4K" property="og:image:alt"/>
+<meta content="de_DE" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="#2f9bff" name="theme-color"/>
 <link href="logo.svg" rel="icon" type="image/svg+xml"/>
 <link href="style.css" rel="stylesheet"/>
 <script defer src="site.js"></script>
@@ -16,73 +32,106 @@
 <nav class="nav">
 <a class="brand" href="index.html"><img alt="" src="logo.svg"/><span data-i18n="common.melonmc"></span></a>
 <button aria-expanded="false" class="menu" data-i18n-aria="common.menu" type="button"><i></i></button>
-<ul><li><a data-i18n="common.home" href="index.html"></a></li><li><a data-i18n="common.installation" href="install.html"></a></li><li><a aria-current="page" data-i18n="common.features" href="features.html"></a></li><li><a data-i18n="common.build-nav" href="play.html"></a></li></ul>
+<ul><li><a data-i18n="common.installation" href="install.html"></a></li><li><a aria-current="page" data-i18n="common.features" href="features.html"></a></li><li><a data-i18n="common.gallery" href="gallery.html"></a></li><li><a data-i18n="common.faq" href="faq.html"></a></li><li><a data-i18n="common.build-nav" href="play.html"></a></li></ul>
 <div aria-label="Language" class="lang" role="group"></div>
 <a class="btn sm" href="install.html"><span class="tri"></span><span data-i18n="common.download"></span></a>
 </nav>
 <main>
-<h1><span data-i18n="common.features"></span><small data-i18n="features.what-has-already-blossomed"></small></h1>
-<p class="sub" data-i18n="features.a-work-that-grows"></p>
+<h1><span data-i18n="common.features"></span><small data-i18n="features.kicker"></small></h1>
+<p class="sub" data-i18n="features.sub"></p>
 
 <div class="tiles">
-<div class="tile w2 h2 t-blue"><span class="g">V</span><h2 data-i18n="features.own-voxel-engine"></h2><p data-i18n="features.built-from-scratch-on"></p></div>
-<div class="tile t-green"><span class="g">RAM</span><h2 data-i18n="common.frugal"></h2><p data-i18n="features.light-on-memory"></p></div>
-<div class="tile t-red"><span class="g">FPS</span><h2 data-i18n="features.measurements"></h2><p data-i18n="features.benchmarks-keep-an-eye"></p></div>
-<div class="tile w2 t-amber"><span class="g">S</span><h2 data-i18n="features.tile-world"></h2><p data-i18n-html="features.tile-world-text"></p></div>
-<div class="tile w2 t-violet"><span class="g">ID</span><h2 data-i18n="features.tile-accounts"></h2><p data-i18n="features.tile-accounts-text"></p></div>
-<div class="tile w2 t-teal"><span class="g">L</span><h2 data-i18n="common.launcher"></h2><p data-i18n="features.tile-launcher-text"></p></div>
-<div class="tile w2 t-pink"><span class="g">+</span><h2 data-i18n="features.tile-mods"></h2><p data-i18n="features.tile-mods-text"></p></div>
-<a class="tile cta w2" href="install.html"><h2 data-i18n="common.download"></h2><span class="btn glass sm" data-i18n="features.to-install"></span></a>
+<div class="tile w2 h2 shot" style="--img:url(img/engine.webp)"><span class="cap" data-i18n="features.real-shot"></span><h2 data-i18n="features.tile-engine"></h2><p data-i18n="features.tile-engine-text"></p></div>
+<div class="tile t-green meter"><div aria-hidden="true" class="big" data-i18n="features.ram-n"></div><h2 data-i18n="common.frugal"></h2><p data-i18n="features.tile-memory-text"></p></div>
+<div class="tile t-red meter"><svg aria-hidden="true" class="bars" preserveaspectratio="none" viewbox="0 0 80 40"><rect height="39" width="8" x="0" y="1"></rect><rect height="40" width="8" x="10" y="0"></rect><rect height="28" width="8" x="20" y="12"></rect><rect height="30" width="8" x="30" y="10"></rect><rect height="32" width="8" x="40" y="8"></rect><rect height="36" width="8" x="50" y="4"></rect><rect height="37" width="8" x="60" y="3"></rect><rect height="39" width="8" x="70" y="1"></rect></svg><div aria-hidden="true" class="big">1240</div><h2 data-i18n="features.measurements"></h2><p data-i18n="features.tile-fps-text"></p></div>
+<div class="tile w2 shot" style="--img:url(img/world.webp)"><h2 data-i18n="features.tile-world"></h2><p data-i18n-html="features.tile-world-text"></p></div>
+<div class="tile w2 t-violet heads"><div aria-hidden="true" class="faces"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i></div><h2 data-i18n="features.tile-accounts"></h2><p data-i18n="features.tile-accounts-text"></p></div>
+<div class="tile w2 shot" style="--img:url(img/creatures.webp)"><h2 data-i18n="features.tile-creatures"></h2><p data-i18n="features.tile-creatures-text"></p></div>
+<div class="tile w2 t-teal mock"><div aria-hidden="true" class="app"><span></span><span></span><span></span><span class="on"></span><span></span><span></span></div><h2 data-i18n="common.launcher"></h2><p data-i18n="features.tile-launcher-text"></p></div>
+<div class="tile w2 t-pink packs"><div aria-hidden="true" class="layers"><i></i><i></i><i></i></div><h2 data-i18n="features.tile-mods"></h2><p data-i18n="features.tile-mods-text"></p></div>
+<div class="tile w2 hdr"><div aria-hidden="true" class="scale"><i class="sdr"><b>SDR</b></i><i class="hi"><b>HDR</b></i></div><h2 data-i18n="features.tile-hdr"></h2><p data-i18n="features.tile-hdr-text"></p></div>
+<a class="tile cta w2 shot" href="install.html" style="--img:url(img/harvest.webp)"><h2 data-i18n="common.download"></h2><p data-i18n="features.tile-cta-text"></p><span class="btn sm"><span class="tri"></span><span data-i18n="features.to-install"></span></span></a>
 </div>
 
+<ul class="stats">
+<li><b>860–1240</b><span data-i18n="features.stat-fps"></span></li>
+<li><b data-i18n="features.ram-gb"></b><span data-i18n="features.stat-ram"></span></li>
+<li><b>Vulkan 1.0</b><span data-i18n="features.stat-vulkan"></span></li>
+<li><b>0 × Java</b><span data-i18n="features.stat-java"></span></li>
+</ul>
+<p class="howto" data-i18n-html="features.howto"></p>
+
 <nav aria-label="Sections" class="jump">
-<a data-i18n="features.sec-engine" href="#leistung"></a>
+<a data-i18n="features.sec-speed" href="#leistung"></a>
+<a data-i18n="features.sec-tools" href="#werkzeug"></a>
 <a data-i18n="features.sec-world" href="#welt"></a>
 <a data-i18n="features.sec-launcher" href="#launcher"></a>
 <a data-i18n="features.sec-modular" href="#baukasten"></a>
 <a data-i18n="features.in-progress" href="#horizont"></a>
 </nav>
 
-<h2 class="sec" id="leistung"><span data-i18n="features.sec-engine"></span><small data-i18n="features.sec-engine-sub"></small></h2>
+<h2 class="sec" id="leistung"><span data-i18n="features.sec-speed"></span><small data-i18n="features.sec-speed-sub"></small></h2>
 <ul class="list">
-<li><div><h3 data-i18n="features.own-voxel-engine-2"></h3><p data-i18n="features.built-from-scratch-terrain"></p><p class="usp"><b data-i18n="features.usp-label"></b> <span data-i18n="features.usp-engine"></span></p></div></li>
-<li><div><h3 data-i18n="features.frugal-memory"></h3><p data-i18n="features.a-slim-footprint-in"></p><p class="usp"><b data-i18n="features.usp-label"></b> <span data-i18n="features.usp-memory"></span></p></div></li>
-<li><div><h3 data-i18n="features.bench-title"></h3><p data-i18n="features.bench-text"></p><p class="usp"><b data-i18n="features.usp-label"></b> <span data-i18n="features.usp-bench"></span></p></div></li>
-<li><div><h3 data-i18n="features.cache-title"></h3><p data-i18n="features.cache-text"></p><p class="usp"><b data-i18n="features.usp-label"></b> <span data-i18n="features.usp-cache"></span></p></div></li>
-<li><div><h3 data-i18n="features.light-title"></h3><p data-i18n="features.light-text"></p></div></li>
-<li><div><h3 data-i18n="features.threads-title"></h3><p data-i18n="features.threads-text"></p></div></li>
+<li><div><h3 data-i18n="features.engine"></h3><p data-i18n="features.engine-text"></p><p class="tech" data-i18n="features.engine-tech"></p></div></li>
+<li><div><h3 data-i18n="features.rebar"></h3><p data-i18n="features.rebar-text"></p><p class="tech" data-i18n="features.rebar-tech"></p></div></li>
+<li><div><h3 data-i18n="features.indirect"></h3><p data-i18n="features.indirect-text"></p><p class="tech" data-i18n="features.indirect-tech"></p><p class="usp"><b data-i18n="features.usp-label"></b> <span data-i18n="features.indirect-usp"></span></p></div></li>
+<li><div><h3 data-i18n="features.cull"></h3><p data-i18n="features.cull-text"></p><p class="tech" data-i18n="features.cull-tech"></p></div></li>
+<li><div><h3 data-i18n="features.cache"></h3><p data-i18n="features.cache-text"></p><p class="tech" data-i18n="features.cache-tech"></p><p class="usp"><b data-i18n="features.usp-label"></b> <span data-i18n="features.cache-usp"></span></p></div></li>
+<li><div><h3 data-i18n="features.memory"></h3><p data-i18n="features.memory-text"></p><p class="tech" data-i18n="features.memory-tech"></p></div></li>
+<li><div><h3 data-i18n="features.budget"></h3><p data-i18n="features.budget-text"></p><p class="tech" data-i18n="features.budget-tech"></p></div></li>
+<li><div><h3 data-i18n="features.threads"></h3><p data-i18n="features.threads-text"></p><p class="tech" data-i18n="features.threads-tech"></p></div></li>
+</ul>
+
+<h2 class="sec" id="werkzeug"><span data-i18n="features.sec-tools"></span><small data-i18n="features.sec-tools-sub"></small></h2>
+<ul class="list">
+<li><div><h3 data-i18n="features.vulkan"></h3><p data-i18n="features.vulkan-text"></p><p class="tech" data-i18n="features.vulkan-tech"></p></div></li>
+<li><div><h3 data-i18n="features.bench"></h3><p data-i18n="features.bench-text"></p><p class="tech" data-i18n="features.bench-tech"></p><p class="usp"><b data-i18n="features.usp-label"></b> <span data-i18n="features.bench-usp"></span></p></div></li>
+<li><div><h3 data-i18n="features.f3"></h3><p data-i18n="features.f3-text"></p><p class="tech" data-i18n="features.f3-tech"></p></div></li>
+<li><div><h3 data-i18n="features.present"></h3><p data-i18n="features.present-text"></p><p class="tech" data-i18n="features.present-tech"></p></div></li>
+<li><div><h3 data-i18n="features.hdr"></h3><p data-i18n="features.hdr-text"></p><p class="tech" data-i18n="features.hdr-tech"></p><p class="usp"><b data-i18n="features.usp-label"></b> <span data-i18n="features.hdr-usp"></span></p></div></li>
+<li><div><h3 data-i18n="features.pipeline-cache"></h3><p data-i18n="features.pipeline-cache-text"></p><p class="tech" data-i18n="features.pipeline-cache-tech"></p></div></li>
+<li><div><h3 data-i18n="features.obs"></h3><p data-i18n="features.obs-text"></p><p class="tech" data-i18n="features.obs-tech"></p></div></li>
 </ul>
 
 <h2 class="sec" id="welt"><span data-i18n="features.sec-world"></span><small data-i18n="features.sec-world-sub"></small></h2>
 <ul class="list">
-<li><div><h3 data-i18n="features.singleplayer"></h3><p data-i18n-html="features.local-worlds-with-the"></p><p class="usp"><b data-i18n="features.usp-label"></b> <span data-i18n="features.usp-singleplayer"></span></p></div></li>
-<li><div><h3 data-i18n="features.multiplayer"></h3><p data-i18n="features.connecting-to-servers-with"></p></div></li>
-<li><div><h3 data-i18n="features.players-and-skins"></h3><p data-i18n="features.models-animation-hitting-and"></p></div></li>
-<li><div><h3 data-i18n="features.inventory-and-creative-tabs"></h3><p data-i18n="features.items-hotbars-and-collections"></p></div></li>
-<li><div><h3 data-i18n="features.moving-title"></h3><p data-i18n="features.moving-text"></p></div></li>
-<li><div><h3 data-i18n="features.sound"></h3><p data-i18n="features.spatial-sound-music-and"></p></div></li>
+<li><div><h3 data-i18n="features.singleplayer"></h3><p data-i18n-html="features.singleplayer-text"></p><p class="usp"><b data-i18n="features.usp-label"></b> <span data-i18n="features.singleplayer-usp"></span></p></div></li>
+<li><div><h3 data-i18n="features.multiplayer"></h3><p data-i18n="features.multiplayer-text"></p><p class="tech" data-i18n="features.multiplayer-tech"></p></div></li>
+<li><div><h3 data-i18n="features.creatures"></h3><p data-i18n="features.creatures-text"></p></div></li>
+<li><div><h3 data-i18n="features.inventory"></h3><p data-i18n="features.inventory-text"></p></div></li>
+<li><div><h3 data-i18n="features.moving"></h3><p data-i18n="features.moving-text"></p></div></li>
+<li><div><h3 data-i18n="features.light"></h3><p data-i18n="features.light-text"></p></div></li>
+<li><div><h3 data-i18n="features.sound"></h3><p data-i18n="features.sound-text"></p><p class="tech" data-i18n="features.sound-tech"></p></div></li>
+<li><div><h3 data-i18n="features.screenshots"></h3><p data-i18n="features.screenshots-text"></p></div></li>
+<li><div><h3 data-i18n="features.options"></h3><p data-i18n="features.options-text"></p></div></li>
 </ul>
 
 <h2 class="sec" id="launcher"><span data-i18n="features.sec-launcher"></span><small data-i18n="features.sec-launcher-sub"></small></h2>
 <ul class="list">
-<li><div><h3 data-i18n="features.instances-title"></h3><p data-i18n="features.instances-text"></p></div></li>
-<li><div><h3 data-i18n="features.accounts-title"></h3><p data-i18n="features.accounts-text"></p><p class="usp"><b data-i18n="features.usp-label"></b> <span data-i18n="features.usp-accounts"></span></p></div></li>
-<li><div><h3 data-i18n="features.shared-title"></h3><p data-i18n="features.shared-text"></p></div></li>
-<li><div><h3 data-i18n="features.updates-title"></h3><p data-i18n="features.updates-text"></p></div></li>
+<li><div><h3 data-i18n="features.instances"></h3><p data-i18n="features.instances-text"></p></div></li>
+<li><div><h3 data-i18n="features.accounts"></h3><p data-i18n="features.accounts-text"></p><p class="usp"><b data-i18n="features.usp-label"></b> <span data-i18n="features.accounts-usp"></span></p></div></li>
+<li><div><h3 data-i18n="features.shared"></h3><p data-i18n="features.shared-text"></p></div></li>
+<li><div><h3 data-i18n="features.updates"></h3><p data-i18n="features.updates-text"></p><p class="tech" data-i18n="features.updates-tech"></p></div></li>
+<li><div><h3 data-i18n="features.welcome"></h3><p data-i18n="features.welcome-text"></p></div></li>
+<li><div><h3 data-i18n="features.java"></h3><p data-i18n="features.java-text"></p></div></li>
+<li><div><h3 data-i18n="features.cleanup"></h3><p data-i18n="features.cleanup-text"></p></div></li>
+<li><div><h3 data-i18n="features.rust"></h3><p data-i18n="features.rust-text"></p><p class="tech" data-i18n="features.rust-tech"></p></div></li>
 </ul>
 
 <h2 class="sec" id="baukasten"><span data-i18n="features.sec-modular"></span><small data-i18n="features.sec-modular-sub"></small></h2>
 <ul class="list">
-<li><div><h3 data-i18n="features.mod-resource-packs"></h3><p data-i18n="features.mod-resource-packs-text"></p><p class="usp"><b data-i18n="features.usp-label"></b> <span data-i18n="features.usp-resource-packs"></span></p></div></li>
-<li><div><h3 data-i18n="features.mod-mods-plugins"></h3><p data-i18n="features.mod-mods-plugins-text"></p><p class="usp"><b data-i18n="features.usp-label"></b> <span data-i18n="features.usp-mods"></span></p></div></li>
+<li><div><h3 data-i18n="features.packs"></h3><p data-i18n="features.packs-text"></p><p class="usp"><b data-i18n="features.usp-label"></b> <span data-i18n="features.packs-usp"></span></p></div></li>
+<li><div><h3 data-i18n="features.post"></h3><p data-i18n="features.post-text"></p></div></li>
+<li><div><h3 data-i18n="features.mods"></h3><p data-i18n="features.mods-text"></p><p class="usp"><b data-i18n="features.usp-label"></b> <span data-i18n="features.mods-usp"></span></p></div></li>
 </ul>
 
-<h2 class="sec" id="horizont"><span data-i18n="features.in-progress"></span><small data-i18n="features.what-is-still-to"></small></h2>
+<h2 class="sec" id="horizont"><span data-i18n="features.in-progress"></span><small data-i18n="features.in-progress-sub"></small></h2>
 <ul class="list todo">
 <li class="soon"><div><h3 data-i18n="features.more-systems"></h3><p data-i18n="features.more-systems-text"></p></div></li>
-<li class="soon"><div><h3 data-i18n="features.mod-support"></h3><p data-i18n="features.an-interface-through-which"></p></div></li>
+<li class="soon"><div><h3 data-i18n="features.mod-api"></h3><p data-i18n="features.mod-api-text"></p></div></li>
+<li><div><h3 data-i18n="features.shaderpacks"></h3><p data-i18n="features.shaderpacks-text"></p></div></li>
 <li><div><h3 data-i18n="features.skins-todo"></h3><p data-i18n="features.skins-todo-text"></p></div></li>
-<li><div><h3 data-i18n="features.realms-and-friends"></h3><p data-i18n="features.the-menus-are-in"></p></div></li>
+<li><div><h3 data-i18n="features.realms"></h3><p data-i18n="features.realms-text"></p></div></li>
 </ul>
 
 <a class="back" data-i18n="common.back-to-home" href="index.html"></a>
