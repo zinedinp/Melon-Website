@@ -2,7 +2,28 @@
 // img/gallery/<img>-s.webp (800x450), then add an entry below. Only `img` and `title`
 // are needed; each other field shows up in the legend when it is there. A field is
 // either one text for all languages or { de: "...", en: "..." }.
+// An HDR screenshot (`hdr: true`) also gets img/gallery/<img>-hdr.avif (1920x1080,
+// 10-bit BT.2020 PQ): the viewer shows it on HDR screens, the WebP (tone-mapped) elsewhere.
 window.MelonGallery = [
+  {
+    img: "sildur-autumn",
+    hdr: true,
+    title: { de: "Herbst im Gegenlicht", en: "Autumn against the sun" },
+    text: {
+      de: "Herbstlaub, Sonnenstrahlen durch die Kronen und Wolken über einem Berghang.",
+      en: "Autumn leaves, sunbeams through the crowns and clouds above a mountainside.",
+    },
+    settings: {
+      de: "3840×2160 HDR10 · Sichtweite 32 · Fabulous",
+      en: "3840×2160 HDR10 · render distance 32 · Fabulous",
+    },
+    shader: "Sildur's Vibrant Shaders v2.02 Extreme",
+    by: { de: "Screenshot im Spiel", en: "In-game screenshot" },
+    comment: {
+      de: "101 FPS auf einer Arc B580, in 4K mit HDR10 und Shaderpaket. Auf einem HDR-Bildschirm zeigt die Großansicht das HDR-Bild.",
+      en: "101 FPS on an Arc B580, in 4K with HDR10 and a shader pack. On an HDR screen the large view shows the HDR picture.",
+    },
+  },
   {
     img: "river-flight",
     title: { de: "Flug über den Fluss", en: "Flight over the river" },
@@ -93,6 +114,7 @@ window.MelonGallery = [
   const fields = ["title", "text", "settings", "shader", "by", "comment"];
   const grid = document.querySelector("#gallery");
   const dialog = document.querySelector("#viewer");
+  const hdrScreen = window.matchMedia?.("(dynamic-range: high)").matches ?? false;
 
   const legend = (entry, key) => {
     const cap = document.createElement("figcaption");
@@ -143,7 +165,7 @@ window.MelonGallery = [
     open.addEventListener("click", () => {
       if (!dialog) return;
       const big = dialog.querySelector("img");
-      big.src = `img/gallery/${entry.img}.webp`;
+      big.src = entry.hdr && hdrScreen ? `img/gallery/${entry.img}-hdr.avif` : `img/gallery/${entry.img}.webp`;
       dialog.querySelector("figcaption")?.remove();
       dialog.querySelector("figure").append(legend(entry, key));
       // The new legend needs its texts: the language switch fills everything with data-i18n.
