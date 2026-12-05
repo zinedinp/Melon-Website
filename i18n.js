@@ -39,6 +39,9 @@
     for (const el of document.querySelectorAll("[data-i18n-aria]")) {
       el.setAttribute("aria-label", text(lang, el.dataset.i18nAria));
     }
+    for (const el of document.querySelectorAll("[data-i18n-placeholder]")) {
+      el.setAttribute("placeholder", text(lang, el.dataset.i18nPlaceholder));
+    }
     for (const el of document.querySelectorAll("[data-site]")) {
       if (site[el.dataset.site]) el.href = site[el.dataset.site];
       if (el.hasAttribute("download") && site.launcherFile) el.setAttribute("download", site.launcherFile);
@@ -47,7 +50,13 @@
       if (a.dataset.lang === lang) a.setAttribute("aria-current", "true");
       else a.removeAttribute("aria-current");
     }
+    document.dispatchEvent(new Event("melon:lang"));
   };
+
+  /** A text in the current language, `{name}` filled from `values`, then from the site data. */
+  window.MelonText = (key, values = {}) =>
+    text(current, key).replace(/\{(\w+)\}/g, (m, k) => (k in values ? values[k] : m));
+  window.MelonText.lang = () => current;
 
   const switcher = () => {
     for (const box of document.querySelectorAll(".lang")) {

@@ -32,7 +32,7 @@
 <nav class="nav">
 <a class="brand" href="index.html"><img alt="" src="logo.svg"/><span data-i18n="common.melonmc"></span></a>
 <button aria-expanded="false" class="menu" data-i18n-aria="common.menu" type="button"><i></i></button>
-<ul><li><a data-i18n="common.installation" href="install.html"></a></li><li><a aria-current="page" data-i18n="common.features" href="features.html"></a></li><li><a data-i18n="common.gallery" href="gallery.html"></a></li><li><a data-i18n="common.faq" href="faq.html"></a></li><li><a data-i18n="common.build-nav" href="play.html"></a></li></ul>
+<ul><li><a data-i18n="common.installation" href="install.html"></a></li><li><a aria-current="page" data-i18n="common.features" href="features.html"></a></li><li><a data-i18n="common.mods" href="mods.html"></a></li><li><a data-i18n="common.gallery" href="gallery.html"></a></li><li><a data-i18n="common.faq" href="faq.html"></a></li><li><a data-i18n="common.build-nav" href="play.html"></a></li></ul>
 <div aria-label="Language" class="lang" role="group"></div>
 <a class="btn sm" href="install.html"><span class="tri"></span><span data-i18n="common.download"></span></a>
 </nav>
@@ -50,6 +50,8 @@
 <div class="tile w2 t-teal mock"><div aria-hidden="true" class="app"><span></span><span></span><span></span><span class="on"></span><span></span><span></span></div><h2 data-i18n="common.launcher"></h2><p data-i18n="features.tile-launcher-text"></p></div>
 <div class="tile w2 t-pink packs"><div aria-hidden="true" class="layers"><i></i><i></i><i></i></div><h2 data-i18n="features.tile-mods"></h2><p data-i18n="features.tile-mods-text"></p></div>
 <div class="tile w2 hdr"><div aria-hidden="true" class="scale"><i class="sdr"><b>SDR</b></i><i class="hi"><b>HDR</b></i></div><h2 data-i18n="features.tile-hdr"></h2><p data-i18n="features.tile-hdr-text"></p></div>
+<div class="tile w2 t-blue apis"><div aria-hidden="true" class="chips"><i>Vulkan</i><i>OpenGL</i><i>GLES</i></div><h2 data-i18n="features.tile-gl"></h2><p data-i18n="features.tile-gl-text"></p></div>
+<div class="tile w2 t-navy pad"><span class="cap" data-i18n="features.cap-wip"></span><div aria-hidden="true" class="pad-art"><i class="dpad"></i><i class="face"><b></b><b></b><b></b><b></b></i></div><h2 data-i18n="features.tile-pad"></h2><p data-i18n="features.tile-pad-text"></p></div>
 <a class="tile cta w2 shot" href="install.html" style="--img:url(img/harvest.webp)"><h2 data-i18n="common.download"></h2><p data-i18n="features.tile-cta-text"></p><span class="btn sm"><span class="tri"></span><span data-i18n="features.to-install"></span></span></a>
 </div>
 
@@ -89,6 +91,8 @@
 <li><div><h3 data-i18n="features.f3"></h3><p data-i18n="features.f3-text"></p><p class="tech" data-i18n="features.f3-tech"></p></div></li>
 <li><div><h3 data-i18n="features.present"></h3><p data-i18n="features.present-text"></p><p class="tech" data-i18n="features.present-tech"></p></div></li>
 <li><div><h3 data-i18n="features.hdr"></h3><p data-i18n="features.hdr-text"></p><p class="tech" data-i18n="features.hdr-tech"></p><p class="usp"><b data-i18n="features.usp-label"></b> <span data-i18n="features.hdr-usp"></span></p></div></li>
+<li><div><h3 data-i18n="features.opengl"></h3><p data-i18n="features.opengl-text"></p><p class="tech" data-i18n="features.opengl-tech"></p></div></li>
+<li><div><h3 data-i18n="features.arm"></h3><p data-i18n="features.arm-text"></p><p class="tech" data-i18n="features.arm-tech"></p></div></li>
 <li><div><h3 data-i18n="features.pipeline-cache"></h3><p data-i18n="features.pipeline-cache-text"></p><p class="tech" data-i18n="features.pipeline-cache-tech"></p></div></li>
 <li><div><h3 data-i18n="features.obs"></h3><p data-i18n="features.obs-text"></p><p class="tech" data-i18n="features.obs-tech"></p></div></li>
 </ul>
@@ -97,6 +101,7 @@
 <ul class="list">
 <li><div><h3 data-i18n="features.singleplayer"></h3><p data-i18n-html="features.singleplayer-text"></p><p class="usp"><b data-i18n="features.usp-label"></b> <span data-i18n="features.singleplayer-usp"></span></p></div></li>
 <li><div><h3 data-i18n="features.multiplayer"></h3><p data-i18n="features.multiplayer-text"></p><p class="tech" data-i18n="features.multiplayer-tech"></p></div></li>
+<li><div><h3 data-i18n="features.chat"></h3><p data-i18n="features.chat-text"></p><p class="tech" data-i18n="features.chat-tech"></p></div></li>
 <li><div><h3 data-i18n="features.creatures"></h3><p data-i18n="features.creatures-text"></p></div></li>
 <li><div><h3 data-i18n="features.inventory"></h3><p data-i18n="features.inventory-text"></p></div></li>
 <li><div><h3 data-i18n="features.moving"></h3><p data-i18n="features.moving-text"></p></div></li>
@@ -110,9 +115,11 @@
 <ul class="list">
 <li><div><h3 data-i18n="features.instances"></h3><p data-i18n="features.instances-text"></p></div></li>
 <li><div><h3 data-i18n="features.accounts"></h3><p data-i18n="features.accounts-text"></p><p class="usp"><b data-i18n="features.usp-label"></b> <span data-i18n="features.accounts-usp"></span></p></div></li>
+<li><div><h3 data-i18n="features.content"></h3><p data-i18n="features.content-text"></p><p class="usp"><b data-i18n="features.usp-label"></b> <span data-i18n="features.content-usp"></span></p></div></li>
 <li><div><h3 data-i18n="features.shared"></h3><p data-i18n="features.shared-text"></p></div></li>
 <li><div><h3 data-i18n="features.updates"></h3><p data-i18n="features.updates-text"></p><p class="tech" data-i18n="features.updates-tech"></p></div></li>
 <li><div><h3 data-i18n="features.welcome"></h3><p data-i18n="features.welcome-text"></p></div></li>
+<li><div><h3 data-i18n="features.pads"></h3><p data-i18n="features.pads-text"></p></div></li>
 <li><div><h3 data-i18n="features.java"></h3><p data-i18n="features.java-text"></p></div></li>
 <li><div><h3 data-i18n="features.cleanup"></h3><p data-i18n="features.cleanup-text"></p></div></li>
 <li><div><h3 data-i18n="features.rust"></h3><p data-i18n="features.rust-text"></p><p class="tech" data-i18n="features.rust-tech"></p></div></li>
@@ -129,7 +136,8 @@
 <h2 class="sec" id="horizont"><span data-i18n="features.in-progress"></span><small data-i18n="features.in-progress-sub"></small></h2>
 <ul class="list todo">
 <li class="soon"><div><h3 data-i18n="features.more-systems"></h3><p data-i18n="features.more-systems-text"></p></div></li>
-<li class="soon"><div><h3 data-i18n="features.mod-api"></h3><p data-i18n="features.mod-api-text"></p></div></li>
+<li class="soon"><div><h3 data-i18n="features.mod-api"></h3><p data-i18n="features.mod-api-text"></p><p><a data-i18n="features.mod-api-link" href="mods.html"></a></p></div></li>
+<li class="soon"><div><h3 data-i18n="features.controller"></h3><p data-i18n="features.controller-text"></p></div></li>
 <li><div><h3 data-i18n="features.own-shaders"></h3><p data-i18n="features.own-shaders-text"></p></div></li>
 <li><div><h3 data-i18n="features.skins-todo"></h3><p data-i18n="features.skins-todo-text"></p></div></li>
 <li><div><h3 data-i18n="features.realms"></h3><p data-i18n="features.realms-text"></p></div></li>

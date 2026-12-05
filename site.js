@@ -14,21 +14,52 @@ window.MelonSite = {
 
   // Systems the site offers a download for: CDN folder and file name, as the launcher names them.
   const systems = {
-    windows: { folder: "windows-x86-64", file: "melon-launcher.exe", name: "Windows" },
-    linux: { folder: "linux-x86-64", file: "melon-launcher", name: "Linux" },
+    windows: { folder: "windows-x86-64", file: "melon-launcher.exe", name: "Windows", arch: "x86-64" },
+    linux: { folder: "linux-x86-64", file: "melon-launcher", name: "Linux", arch: "x86-64" },
+    "linux-arm": { folder: "linux-aarch64", file: "melon-launcher", name: "Linux ARM64", arch: "ARM64" },
   };
 
-  /** The visitor's system: "windows", "linux" or "other" (macOS, phones, ...). `?os=` overrides it. */
+  /** Whether a platform or user-agent string names 64-bit ARM ("aarch64", "arm64", "armv8l"). */
+  const arm64 = (s) => /aarch64|arm64|armv8/.test(s);
+
+  /** The system the visitor asked for with `?os=`, if any. */
+  const asked = new URLSearchParams(location.search).get("os");
+
+  /**
+   * The visitor's system: "windows", "linux", "linux-arm" or "other" (macOS, phones, ...).
+   * `?os=` overrides it. Firefox names the CPU in `navigator.platform` ("Linux aarch64").
+   */
   const detect = () => {
-    const asked = new URLSearchParams(location.search).get("os");
     if (asked) return asked;
     const hint = (navigator.userAgentData?.platform || navigator.platform || "").toLowerCase();
+    const cpu = (navigator.platform || "").toLowerCase();
     const agent = navigator.userAgent.toLowerCase();
     if (/android|iphone|ipad|ipod/.test(agent)) return "other";
     if (hint.startsWith("win") || agent.includes("windows")) return "windows";
     if (hint.includes("mac") || agent.includes("mac os")) return "other";
-    if (hint.includes("linux") || agent.includes("linux") || agent.includes("x11")) return "linux";
+    if (hint.includes("linux") || agent.includes("linux") || agent.includes("x11")) {
+      if (arm64(cpu) || arm64(agent)) return "linux-arm";
+      // 32-bit ARM has no build.
+      return /arm/.test(cpu) ? "other" : "linux";
+    }
     return "other";
+  };
+
+  /**
+   * Chromium reports "Linux x86_64" on every Linux, ARM boards too. It tells the real CPU only
+   * when asked: on ARM this switches to the ARM download, unless `?os=` or a click chose one.
+   */
+  let picked = Boolean(asked);
+  const refine = () => {
+    const data = navigator.userAgentData;
+    if (picked || !data?.getHighEntropyValues) return;
+    data
+      .getHighEntropyValues(["architecture", "bitness"])
+      .then(({ architecture, bitness }) => {
+        if (picked || site.os !== "linux" || architecture !== "arm") return;
+        site.choose(bitness === "64" ? "linux-arm" : "other");
+      })
+      .catch(() => {});
   };
 
   /** Compares two version strings part by part ("0.10.0" > "0.9.3"). */
@@ -64,6 +95,7 @@ window.MelonSite = {
   site.choose = (os) => {
     site.os = os in systems ? os : "other";
     site.osName = systems[site.os]?.name || "";
+    site.arch = systems[site.os]?.arch || "";
     const dl = site.dl[site.os];
     // While the catalog loads, assume the known systems have a download, so nothing flickers.
     site.available = root.classList.contains("cat-wait") ? site.os in systems : Boolean(dl);
@@ -105,10 +137,13 @@ window.MelonSite = {
     })
     .catch(() => state("cat-fail"))
     .finally(() => site.choose(site.os));
+  refine();
 
   document.addEventListener("click", (e) => {
     const pick = e.target.closest("[data-os-pick]");
-    if (pick) site.choose(pick.dataset.osPick);
+    if (!pick) return;
+    picked = true;
+    site.choose(pick.dataset.osPick);
   });
 }
 

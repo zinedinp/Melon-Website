@@ -32,7 +32,7 @@
 <nav class="nav">
 <a class="brand" href="index.html"><img alt="" src="logo.svg"/><span data-i18n="common.melonmc"></span></a>
 <button aria-expanded="false" class="menu" data-i18n-aria="common.menu" type="button"><i></i></button>
-<ul><li><a aria-current="page" data-i18n="common.installation" href="install.html"></a></li><li><a data-i18n="common.features" href="features.html"></a></li><li><a data-i18n="common.gallery" href="gallery.html"></a></li><li><a data-i18n="common.faq" href="faq.html"></a></li><li><a data-i18n="common.build-nav" href="play.html"></a></li></ul>
+<ul><li><a aria-current="page" data-i18n="common.installation" href="install.html"></a></li><li><a data-i18n="common.features" href="features.html"></a></li><li><a data-i18n="common.mods" href="mods.html"></a></li><li><a data-i18n="common.gallery" href="gallery.html"></a></li><li><a data-i18n="common.faq" href="faq.html"></a></li><li><a data-i18n="common.build-nav" href="play.html"></a></li></ul>
 <div aria-label="Language" class="lang" role="group"></div>
 <a class="btn sm" href="install.html"><span class="tri"></span><span data-i18n="common.download"></span></a>
 </nav>
@@ -44,6 +44,7 @@
 <span data-i18n="install.os-label"></span>
 <button data-os-pick="windows" type="button">Windows</button>
 <button data-os-pick="linux" type="button">Linux</button>
+<button data-i18n="install.os-linux-arm" data-os-pick="linux-arm" type="button"></button>
 <button data-i18n="install.os-other" data-os-pick="other" type="button"></button>
 </div>
 
@@ -69,11 +70,12 @@
 <li><div class="n">1</div><div><h3 data-i18n="install.step-download"></h3><p data-i18n="install.step-download-text"></p></div></li>
 <li><div class="n">2</div><div><h3 data-i18n="install.check-title"></h3>
 <p data-i18n="install.check-text"></p>
-<p data-os="linux"><code>sha256sum -c melon-launcher.sha256</code></p>
+<p data-os="linux linux-arm"><code>sha256sum -c melon-launcher.sha256</code></p>
 <p data-os="windows"><code>(Get-FileHash melon-launcher.exe).Hash -eq (Get-Content melon-launcher.exe.sha256).Split()[0]</code> <span data-i18n="install.check-windows"></span></p>
 </div></li>
 <li><div class="n">3</div><div><h3 data-i18n="install.start-title"></h3>
-<p data-os="linux"><span data-i18n="install.start-linux"></span> <code>chmod +x melon-launcher</code> <code>./melon-launcher</code></p>
+<p data-os="linux linux-arm"><span data-i18n="install.start-linux"></span> <code>chmod +x melon-launcher</code> <code>./melon-launcher</code></p>
+<p data-i18n="install.start-linux-arm" data-os="linux-arm"></p>
 <p data-i18n="install.start-windows" data-os="windows"></p>
 <p data-i18n="install.start-other" data-os="other"></p>
 </div></li>

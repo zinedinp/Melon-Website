@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title data-i18n="mods.title">Mods entdecken · MelonMC</title>
+<meta content="Mods für MelonMC finden. Vorschau: Die offizielle Mod-Quelle entsteht gerade." data-i18n-content="mods.desc" name="description"/>
+<link href="https://elbengeist.moe/melonmc/mods.html" rel="canonical"/>
+<link href="https://elbengeist.moe/melonmc/mods.html" hreflang="de" rel="alternate"/>
+<link href="https://elbengeist.moe/melonmc/mods.html?lang=en" hreflang="en" rel="alternate"/>
+<meta content="MelonMC" property="og:site_name"/>
+<meta content="website" property="og:type"/>
+<meta content="Mods entdecken · MelonMC" property="og:title"/>
+<meta content="Mods für MelonMC finden. Vorschau: Die offizielle Mod-Quelle entsteht gerade." property="og:description"/>
+<meta content="https://elbengeist.moe/melonmc/mods.html" property="og:url"/>
+<meta content="https://elbengeist.moe/melonmc/img/og.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="MelonMC: ein Fluss zwischen Wäldern, gerendert in 4K" property="og:image:alt"/>
+<meta content="de_DE" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="#2f9bff" name="theme-color"/>
+<link href="logo.svg" rel="icon" type="image/svg+xml"/>
+<link href="style.css" rel="stylesheet"/>
+<script defer src="site.js"></script>
+<script defer src="text/de.js"></script>
+<script defer src="text/en.js"></script>
+<script defer src="i18n.js"></script>
+<script defer src="market.js"></script>
+</head>
+<body class="metro market-page">
+<nav class="nav">
+<a class="brand" href="index.html"><img alt="" src="logo.svg"/><span data-i18n="common.melonmc"></span></a>
+<button aria-expanded="false" class="menu" data-i18n-aria="common.menu" type="button"><i></i></button>
+<ul><li><a data-i18n="common.installation" href="install.html"></a></li><li><a data-i18n="common.features" href="features.html"></a></li><li><a aria-current="page" data-i18n="common.mods" href="mods.html"></a></li><li><a data-i18n="common.gallery" href="gallery.html"></a></li><li><a data-i18n="common.faq" href="faq.html"></a></li><li><a data-i18n="common.build-nav" href="play.html"></a></li></ul>
+<div aria-label="Language" class="lang" role="group"></div>
+<a class="btn sm" href="install.html"><span class="tri"></span><span data-i18n="common.download"></span></a>
+</nav>
+<main>
+<header class="market-head">
+<h1><span data-i18n="mods.heading"></span><small data-i18n="mods.kicker"></small></h1>
+<p class="preview-bar" data-i18n-html="mods.preview"></p>
+</header>
+
+<section class="mods-panel">
+<form class="market-bar" role="search">
+<label class="search"><span data-i18n="mods.search"></span><input autocomplete="off" data-i18n-placeholder="mods.search-hint" name="q" type="search"/></label>
+<label><span data-i18n="mods.sort"></span><select name="sort">
+<option data-i18n="mods.sort-downloads" value="downloads"></option>
+<option data-i18n="mods.sort-updated" value="updated"></option>
+<option data-i18n="mods.sort-name" value="name"></option>
+</select></label>
+<label><span data-i18n="mods.side"></span><select name="side">
+<option data-i18n="mods.side-any" value=""></option>
+<option data-i18n="mods.side-client" value="client"></option>
+<option data-i18n="mods.side-server" value="server"></option>
+<option data-i18n="mods.side-both" value="both"></option>
+</select></label>
+<label><span data-i18n="mods.origin"></span><select name="origin">
+<option data-i18n="mods.origin-any" value=""></option>
+<option data-i18n="mods.origin-original" value="original"></option>
+<option data-i18n="mods.origin-port" value="port"></option>
+<option data-i18n="mods.origin-cleanroom" value="cleanroom"></option>
+</select></label>
+<label><span data-i18n="mods.api"></span><select name="api">
+<option data-i18n="mods.api-any" value=""></option>
+</select></label>
+</form>
+
+<div class="market">
+<aside class="cats">
+<h2 data-i18n="mods.categories"></h2>
+<ul>
+<li><button aria-pressed="false" data-cat="world" data-i18n="mods.cat-world" type="button"></button></li>
+<li><button aria-pressed="false" data-cat="tech" data-i18n="mods.cat-tech" type="button"></button></li>
+<li><button aria-pressed="false" data-cat="decor" data-i18n="mods.cat-decor" type="button"></button></li>
+<li><button aria-pressed="false" data-cat="tools" data-i18n="mods.cat-tools" type="button"></button></li>
+<li><button aria-pressed="false" data-cat="adventure" data-i18n="mods.cat-adventure" type="button"></button></li>
+<li><button aria-pressed="false" data-cat="library" data-i18n="mods.cat-library" type="button"></button></li>
+</ul>
+<label class="check"><input name="verified" type="checkbox"/><span data-i18n="mods.only-verified"></span></label>
+<label class="check"><input name="vanilla" type="checkbox"/><span class="v-mark" aria-hidden="true">V</span><span data-i18n="mods.only-vanilla"></span></label>
+</aside>
+<div class="results">
+<p aria-live="polite" class="result-count"></p>
+<ul class="mod-grid"></ul>
+<div class="empty" hidden><p data-i18n="mods.empty"></p><button class="btn sm" data-reset="" type="button"><span data-i18n="mods.reset"></span></button></div>
+<button class="btn glass more" hidden type="button"><span data-i18n="mods.more"></span></button>
+</div>
+</div>
+</section>
+
+<h2 class="sec" id="regeln"><span data-i18n="mods.rules-title"></span></h2>
+<ul class="list">
+<li class="soon"><div><h3 data-i18n="mods.rule-review"></h3><p data-i18n="mods.rule-review-text"></p></div></li>
+<li class="soon"><div><h3 data-i18n="mods.rule-signed"></h3><p data-i18n="mods.rule-signed-text"></p></div></li>
+<li class="soon"><div><h3 data-i18n="mods.rule-origin"></h3><p data-i18n="mods.rule-origin-text"></p></div></li>
+<li class="soon"><div><h3 data-i18n="mods.rule-deps"></h3><p data-i18n="mods.rule-deps-text"></p></div></li>
+</ul>
+
+<div class="share make">
+<div><h2 data-i18n="mods.make-title"></h2><p data-i18n="mods.make-text"></p></div>
+<a class="btn sm" href="https://github.com/zinedinp/pumpkin-melon-mod-example" rel="noopener"><span class="tri"></span><span data-i18n="mods.make-button"></span></a>
+</div>
+
+<dialog class="viewer mod-viewer">
+<button class="close" data-i18n-aria="mods.close" type="button">✕</button>
+<div class="mod-detail"></div>
+</dialog>
+
+<a class="back" data-i18n="common.back-to-home" href="index.html"></a>
+</main>
+</body>
+</html>
