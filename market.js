@@ -186,6 +186,7 @@ ${row("mods.size", esc(bytes(e.size)))}
 ${row("mods.license", esc(e.license))}
 ${row("mods.permissions", (e.permissions || []).map((p) => `<code>${esc(p)}</code>`).join(" "))}
 ${row("mods.source", e.source ? `<a href="${esc(e.source)}" rel="noopener nofollow">${esc(e.source)}</a>` : "")}
+${row("mods.signature", e.signature ? `minisign · <a href="api/mods/key" rel="noopener">${esc(t("mods.signature-key"))}</a>` : "")}
 ${row("mods.sha", sha ? `<code class="sha">${esc(sha)}</code> <button class="copy" data-copy="${esc(sha)}" type="button">${esc(t("mods.copy"))}</button>` : "")}
 </dl>
 ${e.code === "native" ? `<p class="mod-warn">${esc(t("mods.native-warn"))}</p>` : ""}
