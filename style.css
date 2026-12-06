@@ -693,14 +693,14 @@ body.metro{background:#07204f;background-image:radial-gradient(ellipse 60% 40% a
 .admin-table tr:hover td{background:rgba(255,255,255,.1)}
 .admin-table .name{font-weight:800}
 .admin-table .mail{color:#d9ecff;word-break:break-all}
-.admin-table .tag,.admin-table .rank{vertical-align:middle}
+.admin-table .state,.admin-table .rank{vertical-align:middle}
 .admin-table small{display:block;margin-top:4px;color:#ffc2cc;font-size:13px}
 .admin-table select{padding:6px 8px;border-radius:8px;border:2px solid rgba(255,255,255,.3);font:700 15px var(--font);color:#fff;background:rgba(0,10,40,.4)}
 .admin-table select option{color:#0a2a6b}
 .admin-table .actions{text-align:right;white-space:nowrap}
-.tag,.rank{display:inline-block;padding:3px 9px;border-radius:6px;font-weight:800;font-size:13px;letter-spacing:.04em;color:#e8f3ff;background:rgba(0,10,40,.35);border:1px solid rgba(169,212,255,.25)}
-.tag.ok{color:#0a4a1c;background:var(--grass-hi);border-color:#fff}
-.tag.warn{color:#fff;background:#e0243f;border-color:#ff9aaa}
+.state,.rank{display:inline-block;padding:3px 9px;border-radius:6px;font-weight:800;font-size:13px;letter-spacing:.04em;color:#e8f3ff;background:rgba(0,10,40,.35);border:1px solid rgba(169,212,255,.25)}
+.state.ok{color:#0a4a1c;background:var(--grass-hi);border-color:#fff}
+.state.warn{color:#fff;background:#e0243f;border-color:#ff9aaa}
 .rank.r-admin{color:#3a2600;background:var(--sun);border-color:#fff}
 .rank.r-moderator{color:#fff;background:var(--crystal);border-color:#d6caff}
 .rank.r-trusted{color:#0a4a1c;background:var(--grass-hi);border-color:#fff}

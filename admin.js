@@ -73,10 +73,10 @@
   const stateCell = (u) => {
     const td = el("td");
     if (u.banned_at) {
-      td.append(el("span", t("admin.banned"), "tag warn"));
+      td.append(el("span", t("admin.banned"), "state warn"));
       td.append(el("small", u.ban_reason));
     } else {
-      td.append(el("span", t(u.verified_at ? "admin.verified" : "admin.unverified"), u.verified_at ? "tag ok" : "tag"));
+      td.append(el("span", t(u.verified_at ? "admin.verified" : "admin.unverified"), u.verified_at ? "state ok" : "state"));
     }
     return td;
   };
