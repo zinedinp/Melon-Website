@@ -19,7 +19,9 @@
   const date = (s) => new Date(s * 1000).toLocaleDateString(window.MelonText.lang(), { dateStyle: "medium" });
   const time = (s) => new Date(s * 1000).toLocaleString(window.MelonText.lang(), { dateStyle: "short", timeStyle: "short" });
   const can = (perm) => me.perms.includes(perm);
-  const below = (role) => RANKS.indexOf(role) < RANKS.indexOf(me.role);
+  // A superuser (logged in from the LAN) stands above every admin.
+  const power = () => (me.superuser ? RANKS.length : RANKS.indexOf(me.role));
+  const below = (role) => RANKS.indexOf(role) < power();
 
   const deny = (key) => {
     const p = $("[data-denied]");
@@ -50,7 +52,7 @@
     if (can("roles") && u.id !== me.id && below(u.role)) {
       const select = el("select");
       select.setAttribute("aria-label", t("admin.col-role"));
-      for (const r of RANKS) {
+      for (const r of RANKS.filter(below)) {
         const o = el("option", t(`account.role-${r}`));
         o.value = r;
         o.selected = r === u.role;
@@ -86,6 +88,12 @@
     button.type = "button";
     button.addEventListener("click", () => (u.banned_at ? unban(u) : ban(u)));
     td.append(button);
+    if (can("super")) {
+      const del = el("button", t("admin.delete"), "mini danger");
+      del.type = "button";
+      del.addEventListener("click", () => remove(u));
+      td.append(del);
+    }
     return td;
   };
 
@@ -126,6 +134,14 @@
     dialog.showModal();
   };
 
+  /** Deletes for good after the name was typed in; only a superuser gets the button. */
+  const remove = async (u) => {
+    if (window.prompt(t("admin.delete-confirm", { name: u.name })) !== u.name) return;
+    const r = await api.post(`admin/users/${u.id}/delete`);
+    if (!r.ok) flash(`account.err-${r.data.error || "internal"}`);
+    loadUsers();
+  };
+
   const unban = async (u) => {
     const r = await api.post(`admin/users/${u.id}/unban`);
     if (!r.ok) flash(`account.err-${r.data.error || "internal"}`);
@@ -159,7 +175,7 @@
   for (const b of document.querySelectorAll("[data-tab]")) b.addEventListener("click", () => showTab(b.dataset.tab));
   document.addEventListener("melon:lang", () => {
     if (!me) return;
-    $("[data-me-line]").textContent = `${me.name} · ${t(`account.role-${me.role}`)}`;
+    $("[data-me-line]").textContent = `${me.name} · ${t(me.superuser ? "account.superuser" : `account.role-${me.role}`)}`;
     renderUsers();
     renderAudit();
   });
@@ -168,7 +184,7 @@
     me = await api.me();
     if (!me) return deny("admin.need-login");
     if (me.perms.length === 0) return deny("admin.need-rank");
-    $("[data-me-line]").textContent = `${me.name} · ${t(`account.role-${me.role}`)}`;
+    $("[data-me-line]").textContent = `${me.name} · ${t(me.superuser ? "account.superuser" : `account.role-${me.role}`)}`;
     for (const b of document.querySelectorAll("[data-perm]")) b.hidden = !can(b.dataset.perm);
     $(".admin").hidden = false;
     showTab(tab);

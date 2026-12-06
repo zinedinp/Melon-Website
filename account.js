@@ -34,7 +34,7 @@
   const profile = (me) => {
     user = me;
     $("[data-me=name]").textContent = me.name;
-    $("[data-me=role]").textContent = t(`account.role-${me.role}`);
+    $("[data-me=role]").textContent = t(me.superuser ? "account.superuser" : `account.role-${me.role}`);
     $("[data-me=email]").textContent = me.email;
     $("[data-admin]").hidden = me.perms.length === 0;
     show("me");
@@ -86,6 +86,16 @@
       form.reset();
       show("login");
       say("account.reset-done");
+    },
+    async delete(form) {
+      if (!window.confirm(t("account.delete-confirm"))) return;
+      const r = await api.post("delete", { password: form.password.value });
+      if (!r.ok) return fail(r);
+      form.reset();
+      api.remember(null);
+      user = null;
+      show("login");
+      say("account.deleted");
     },
     async password(form) {
       if (!same(form)) return say("account.err-repeat", "err");
