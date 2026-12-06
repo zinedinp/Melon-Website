@@ -9,6 +9,7 @@
   let users = [];
   let entries = [];
   let queue = [];
+  let shots = [];
   let mods = [];
 
   /** An element with text content (never HTML, the data comes from users). */
@@ -227,6 +228,58 @@
     return dl;
   };
 
+  /** A note field and the decision buttons, posting to `path`; own uploads get a hint instead. */
+  const decisions = (path, own, actions) => {
+    const row = el("div", "", "review-actions");
+    if (own && !can("super")) {
+      row.append(el("span", t("admin.r-own"), "fine"));
+      return row;
+    }
+    const note = el("textarea");
+    note.rows = 2;
+    note.maxLength = 1000;
+    note.placeholder = t("admin.r-note");
+    const decide = async (action) => {
+      if (action === "reject" && !note.value.trim()) {
+        note.focus();
+        return flash("admin.r-note-needed");
+      }
+      const r = await api.post(path, { action, note: note.value });
+      if (!r.ok) flash(`account.err-${r.data.error || "internal"}`);
+      loadReview();
+    };
+    row.append(note);
+    for (const action of actions) {
+      row.append(button(`admin.r-${action}`, action === "reject" ? "mini danger" : "mini ok", () => decide(action)));
+    }
+    return row;
+  };
+
+  /** A waiting screenshot: the picture, who sent it, approve or reject. */
+  const shotCard = (s) => {
+    const box = el("article", "", "review-card");
+    const head = el("header");
+    const title = el("h3", t("admin.r-shot"));
+    title.append(el("code", s.mod_id));
+    head.append(title);
+    const open = el("a");
+    open.href = s.url;
+    open.target = "_blank";
+    open.rel = "noopener";
+    const img = el("img", "", "review-shot");
+    img.src = s.url;
+    img.alt = s.caption;
+    img.loading = "lazy";
+    img.width = s.width;
+    img.height = s.height;
+    open.append(img);
+    box.append(head, open);
+    if (s.caption) box.append(el("p", s.caption, "review-desc"));
+    box.append(el("p", `${s.uploader || "–"} · ${time(s.created_at)} · ${s.width}×${s.height} · ${mb(s.size)}`, "fine"));
+    box.append(decisions(`admin/shots/${s.id}`, s.own, ["approve", "reject"]));
+    return box;
+  };
+
   const reviewCard = (v) => {
     const box = el("article", "", "review-card");
     const head = el("header");
@@ -243,30 +296,7 @@
     file.href = `api/admin/review/${v.id}/file`;
     file.download = "";
     actions.append(file);
-    if (v.own && !can("super")) {
-      actions.append(el("span", t("admin.r-own"), "fine"));
-    } else {
-      const note = el("textarea");
-      note.rows = 2;
-      note.maxLength = 1000;
-      note.placeholder = t("admin.r-note");
-      const decide = async (action) => {
-        if (action === "reject" && !note.value.trim()) {
-          note.focus();
-          return flash("admin.r-note-needed");
-        }
-        const r = await api.post(`admin/review/${v.id}`, { action, note: note.value });
-        if (!r.ok) flash(`account.err-${r.data.error || "internal"}`);
-        loadReview();
-      };
-      actions.append(note);
-      if (v.state === "pending") {
-        actions.append(button("admin.r-approve", "mini ok", () => decide("approve")), button("admin.r-reject", "mini danger", () => decide("reject")));
-      } else {
-        actions.append(button("admin.r-verify", "mini ok", () => decide("verify")));
-      }
-    }
-    box.append(actions);
+    box.append(actions, decisions(`admin/review/${v.id}`, v.own, v.state === "pending" ? ["approve", "reject"] : ["verify"]));
     return box;
   };
 
@@ -274,13 +304,15 @@
     const list = $(".review-list");
     list.textContent = "";
     for (const v of queue) list.append(reviewCard(v));
-    $("[data-panel=review] .admin-empty").hidden = queue.length > 0;
+    for (const s of shots) list.append(shotCard(s));
+    $("[data-panel=review] .admin-empty").hidden = queue.length + shots.length > 0;
   };
 
   const loadReview = async () => {
     const r = await api.get("admin/review");
     if (!r.ok) return flash(`account.err-${r.data.error || "internal"}`);
     queue = r.data.versions;
+    shots = r.data.shots || [];
     renderReview();
   };
 

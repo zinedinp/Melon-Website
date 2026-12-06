@@ -45,8 +45,8 @@
   window.MelonApi = {
     get: (path) => call(path),
     post: (path, body = {}) => call(path, body),
-    /** Sends a file as the raw request body, e.g. a mod zip. */
-    upload: (path, file) => send(path, { method: "POST", headers: { "Content-Type": "application/zip" }, body: file }),
+    /** Sends a file as the raw request body, e.g. a mod zip or a screenshot. */
+    upload: (path, file, type = "application/zip") => send(path, { method: "POST", headers: { "Content-Type": type }, body: file }),
     remember,
     /** The account behind the session, or null. */
     me: async () => {

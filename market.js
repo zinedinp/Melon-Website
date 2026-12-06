@@ -1,4 +1,5 @@
-// The mods page: search, filters, cards and a detail view over a mod catalog.
+// The mods page: search, filters and cards over a mod catalog; a card opens the mod's own page
+// (mod.html), an example opens a detail view here.
 //
 // The catalog comes from the portal (`api/mods`): a JSON object `{ "mods": [entry, ...] }`,
 // every entry shaped like the examples (the fields follow melon-mod.toml: id, name, version,
@@ -87,28 +88,8 @@
   let shown = PAGE;
   const cats = new Set();
 
-  /** Escapes text for HTML. */
-  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-  const number = (n) => new Intl.NumberFormat(lang(), { notation: "compact", maximumFractionDigits: 1 }).format(n);
-  const date = (d) => new Intl.DateTimeFormat(lang(), { dateStyle: "medium" }).format(new Date(d));
-  const bytes = (n) => (n >= 1e6 ? `${(n / 1e6).toLocaleString(lang(), { maximumFractionDigits: 1 })} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`);
-  const text = (e) => (typeof e.description === "string" ? e.description : e.description?.[lang()] || e.description?.en || "");
-  /** A port that matches its Java original: in theory it joins modded Java servers running that. */
-  const vanilla = (e) => Boolean(e.vanilla) && e.origin?.kind === "port";
-  /** The small V on a vanilla-compatible port's icon. */
-  const vMark = (e) =>
-    vanilla(e) ? `<span class="v-mark" role="img" aria-label="${esc(t("mods.vanilla"))}" title="${esc(t("mods.vanilla-tip"))}">V</span>` : "";
-  const initials = (name) => name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+  const { esc, number, text, vanilla, icon, tag, facts, copyButtons } = window.MelonMods;
 
-  /** The entry's icon: its picture, or its initials on its colours. */
-  const icon = (e, cls = "mod-icon") =>
-    `<span class="icon-box ${cls.includes("big") ? "big" : ""}">${
-      e.icon
-        ? `<img alt="" class="${cls}" height="64" loading="lazy" src="${esc(e.icon)}" width="64"/>`
-        : `<span aria-hidden="true" class="${cls}" style="--c1:${esc(e.colors?.[0] || "#5fd13a")};--c2:${esc(e.colors?.[1] || "#0a2a6b")}">${esc(initials(e.name))}</span>`
-    }${vMark(e)}</span>`;
-
-  /** The filter state from the form. */
   const filters = () => {
     const data = new FormData(form);
     return {
@@ -139,15 +120,14 @@
     name: (a, b) => a.name.localeCompare(b.name, lang()),
   };
 
-  const tag = (label, cls = "") => `<i class="${cls}">${esc(label)}</i>`;
-
-  const card = (e) => `<li><button class="mod-card" data-id="${esc(e.id)}" type="button">
+  /** A card: a link to the mod's page, or a button for an example's detail view. */
+  const card = (e) => `<li>${e.example ? `<button class="mod-card" data-id="${esc(e.id)}" type="button">` : `<a class="mod-card" href="mod.html?id=${encodeURIComponent(e.id)}">`}
 ${icon(e)}
 <span class="mod-head"><b>${esc(e.name)}</b><span>${esc(t("mods.by", { author: e.author }))}</span></span>
 <span class="mod-desc">${esc(text(e))}</span>
 <span class="mod-tags">${e.example ? tag(t("mods.example"), "ex") : ""}${e.verified ? "" : tag(t("mods.unverified"), "warn")}${tag(`v${e.version}`)}${tag(`API ${e.api}`)}${tag(t(`mods.side-${e.side}`))}</span>
 <span class="mod-dl">${esc(t("mods.downloads", { n: number(e.downloads) }))}</span>
-</button></li>`;
+${e.example ? "</button>" : "</a>"}</li>`;
 
   const render = () => {
     if (!entries) return;
@@ -159,35 +139,15 @@ ${icon(e)}
     more.hidden = list.length <= shown;
   };
 
-  /** The detail view of one entry. */
+  /** The detail view of an example. */
   const open = async (e) => {
-    const row = (key, value) => (value ? `<dt>${esc(t(key))}</dt><dd>${value}</dd>` : "");
-    const origin = e.origin || {};
-    const based = origin.original ? ` · <a href="${esc(origin.original)}" rel="noopener">${esc(t("mods.original-link"))}</a>` : "";
-    const requires = e.requires?.length
-      ? e.requires.map((r) => `<code>${esc(r.id)} ${esc(r.version)}</code>`).join(" ")
-      : esc(t("mods.requires-none"));
     const sha = e.sha256 || (await digest(e));
     $(".mod-detail", viewer).innerHTML = `<header>${icon(e, "mod-icon big")}
 <div><h2>${esc(e.name)}</h2><p>${esc(t("mods.by", { author: e.author }))}</p>
 <p class="mod-tags">${e.example ? tag(t("mods.example"), "ex") : ""}${tag(e.verified ? t("mods.verified") : t("mods.unverified"), e.verified ? "ok" : "warn")}${(e.tags || []).map((x) => tag(`#${x}`)).join("")}</p></div></header>
 <p class="mod-long">${esc(text(e))}</p>
 <dl>
-${row("mods.version", esc(e.version))}
-${row("mods.api-version", esc(e.api))}
-${row("mods.side-label", esc(t(`mods.side-${e.side}`)))}
-${row("mods.code", esc(t(`mods.code-${e.code}`)))}
-${row("mods.origin", esc(t(`mods.origin-${origin.kind}`)) + based)}
-${row("mods.ai", esc(t(`mods.ai-${origin.ai}`)))}
-${row("mods.vanilla", vanilla(e) ? esc(t("mods.vanilla-yes")) : "")}
-${row("mods.requires", requires)}
-${row("mods.updated", esc(date(e.updated)))}
-${row("mods.size", esc(bytes(e.size)))}
-${row("mods.license", esc(e.license))}
-${row("mods.permissions", (e.permissions || []).map((p) => `<code>${esc(p)}</code>`).join(" "))}
-${row("mods.source", e.source ? `<a href="${esc(e.source)}" rel="noopener nofollow">${esc(e.source)}</a>` : "")}
-${row("mods.signature", e.signature ? `minisign · <a href="api/mods/key" rel="noopener">${esc(t("mods.signature-key"))}</a>` : "")}
-${row("mods.sha", sha ? `<code class="sha">${esc(sha)}</code> <button class="copy" data-copy="${esc(sha)}" type="button">${esc(t("mods.copy"))}</button>` : "")}
+${facts(e, sha)}
 </dl>
 ${e.code === "native" ? `<p class="mod-warn">${esc(t("mods.native-warn"))}</p>` : ""}
 <div class="btns"><button class="btn sm" disabled type="button"><span class="tri"></span>${esc(t("mods.install"))}</button>
@@ -244,17 +204,14 @@ ${e.download ? `<a class="btn sm glass" download href="${esc(e.download)}">${esc
     render();
   });
   grid.addEventListener("click", (ev) => {
-    const b = ev.target.closest(".mod-card");
+    const b = ev.target.closest("button.mod-card");
     const e = b && entries.find((x) => x.id === b.dataset.id);
     if (e) open(e);
   });
   viewer.addEventListener("click", (ev) => {
     if (ev.target === viewer || ev.target.closest(".close")) viewer.close();
-    const copy = ev.target.closest("[data-copy]");
-    if (copy) {
-      navigator.clipboard?.writeText(copy.dataset.copy).then(() => { copy.textContent = t("mods.copied"); });
-    }
   });
+  copyButtons(viewer);
   // A new language: the cards and an open detail view in it.
   document.addEventListener("melon:lang", () => {
     render();
@@ -271,9 +228,10 @@ ${e.download ? `<a class="btn sm glass" download href="${esc(e.download)}">${esc
       $(".preview-bar").hidden = list.length > 0;
       apis();
       render();
-      // `mods.html#mod=<id>` opens that mod, e.g. from the author's own page.
+      // `mods.html#mod=<id>`, the older link form: a mod's own page, or an example's view.
       const wanted = new URLSearchParams(location.hash.slice(1)).get("mod");
       const e = wanted && entries.find((x) => x.id === wanted);
-      if (e) open(e);
+      if (e?.example) open(e);
+      else if (e) location.replace(`mod.html?id=${encodeURIComponent(e.id)}`);
     });
 })();

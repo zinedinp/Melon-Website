@@ -1,4 +1,5 @@
-// My mods: upload a mod zip, see each version's review state, set categories and tags, hide.
+// My mods: upload a mod zip, see each version's review state, set categories and tags, edit
+// the mod's page (text and screenshots), hide.
 (() => {
   const api = window.MelonApi;
   const t = (key, values) => window.MelonText(key, values);
@@ -7,6 +8,8 @@
   let data = null;
   let message = null;
   let issues = [];
+  /** Mods whose page editor is open, kept across reloads. */
+  const opened = new Set();
 
   /** An element with text content (never HTML, the data comes from users). */
   const el = (tag, text = "", cls = "") => {
@@ -37,10 +40,12 @@
     box.className = `auth-msg ${kind === "err" ? "err" : ""}`;
     box.textContent = t(key, values);
   };
-  const fail = (r) => {
+  /** Shows a failed request; `invalid` names what the server's issue list is about. */
+  const fail = (r, invalid = "account.err-invalid") => {
     issues = r.data.issues || [];
     showIssues();
-    say(`account.err-${r.data.error || "internal"}`, "err");
+    const code = r.data.error || "internal";
+    say(code === "invalid" ? invalid : `account.err-${code}`, "err");
   };
 
   /** What the content check found wrong with the last upload; those texts come from the server. */
@@ -143,6 +148,151 @@
     return form;
   };
 
+  /** The page text in Markdown, with a preview. */
+  const pageForm = (m) => {
+    const form = el("form", "", "own-page-text");
+    const label = el("label");
+    const area = el("textarea");
+    area.rows = 10;
+    area.maxLength = data.limits.max_body;
+    area.value = m.body;
+    area.placeholder = t("mine.page-hint");
+    label.append(el("span", t("mine.page-text")), area);
+    const preview = el("div", "", "md own-preview");
+    preview.hidden = true;
+    const count = el("span", "", "fine");
+    const counted = () => { count.textContent = t("mine.page-count", { n: area.value.length, max: data.limits.max_body }); };
+    area.addEventListener("input", counted);
+    counted();
+    const toggle = button("mine.preview", "mini", () => {
+      const showing = preview.hidden;
+      preview.hidden = !showing;
+      label.hidden = showing;
+      if (showing) preview.innerHTML = window.MelonMarkdown(area.value) || `<p>${t("mine.page-empty")}</p>`;
+      toggle.textContent = t(showing ? "mine.edit" : "mine.preview");
+    });
+    const save = el("button", t("account.save"), "mini ok");
+    save.type = "submit";
+    const row = el("div", "", "own-row");
+    row.append(toggle, save, count);
+    form.append(label, preview, row);
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const r = await api.post(`mods/${m.id}/page`, { body: area.value });
+      if (!r.ok) return fail(r);
+      say("mine.page-saved");
+      load();
+    });
+    return form;
+  };
+
+  const shotState = (s) => {
+    if (s.state === "pending") return el("span", t("mine.shot-pending"), "state");
+    if (s.state === "rejected") return el("span", t("mine.shot-rejected"), "state warn");
+    return el("span", t("mine.shot-live"), "state ok");
+  };
+
+  /** One screenshot with its state, caption, order and delete buttons. */
+  const shotItem = (s, live) => {
+    const li = el("li");
+    const img = el("img");
+    img.src = s.url;
+    img.alt = s.caption;
+    img.loading = "lazy";
+    img.width = s.width;
+    img.height = s.height;
+    const head = el("div", "", "own-shot-head");
+    head.append(shotState(s), el("span", `${s.width}×${s.height} · ${mb(s.size)}`, "fine"));
+    li.append(img, head);
+    if (s.state === "rejected" && s.note) li.append(el("p", t("mine.shot-note", { note: s.note }), "own-note"));
+    const caption = el("form", "", "own-caption");
+    const input = el("input");
+    input.value = s.caption;
+    input.maxLength = 140;
+    input.placeholder = t("mine.caption");
+    input.setAttribute("aria-label", t("mine.caption"));
+    const ok = el("button", t("account.save"), "mini");
+    ok.type = "submit";
+    caption.append(input, ok);
+    caption.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const r = await api.post(`shots/${s.id}/caption`, { caption: input.value });
+      if (!r.ok) return fail(r);
+      say("mine.saved");
+      load();
+    });
+    const tools = el("div", "", "own-row");
+    const move = async (by) => {
+      const r = await api.post(`shots/${s.id}/move`, { by });
+      if (!r.ok) return fail(r);
+      load();
+    };
+    if (s.state !== "rejected") {
+      const i = live.indexOf(s);
+      const earlier = button("mine.earlier", "mini", () => move(-1));
+      const later = button("mine.later", "mini", () => move(1));
+      earlier.disabled = i === 0;
+      later.disabled = i === live.length - 1;
+      tools.append(earlier, later);
+    }
+    tools.append(button("mine.shot-delete", "mini danger", async () => {
+      if (!window.confirm(t("mine.shot-delete-confirm"))) return;
+      const r = await api.post(`shots/${s.id}/delete`);
+      if (!r.ok) return fail(r);
+      load();
+    }));
+    li.append(caption, tools);
+    return li;
+  };
+
+  /** The mod's screenshots and a form to add one. */
+  const shotsBox = (m) => {
+    const box = el("div", "", "own-shots");
+    box.append(el("h4", t("mine.shots")));
+    const rules = t("mine.shots-rules", { size: mb(data.limits.max_shot), count: data.limits.max_shots });
+    box.append(el("p", data.shots_reviewed ? `${rules} ${t("mine.shots-review")}` : rules, "fine"));
+    const live = m.shots.filter((s) => s.state !== "rejected");
+    const list = el("ul", "", "own-shot-list");
+    for (const s of m.shots) list.append(shotItem(s, live));
+    const form = el("form", "", "own-row");
+    const file = el("input");
+    file.type = "file";
+    file.accept = "image/png,image/jpeg";
+    file.required = true;
+    file.setAttribute("aria-label", t("mine.shots-add"));
+    const send = el("button", t("mine.shots-add"), "mini ok");
+    send.type = "submit";
+    send.disabled = live.length >= data.limits.max_shots;
+    form.append(file, send);
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const picture = file.files[0];
+      if (!picture) return;
+      if (picture.size > data.limits.max_shot) return say("account.err-shot-too-large", "err", { size: mb(data.limits.max_shot) });
+      send.disabled = true;
+      issues = [];
+      showIssues();
+      const r = await api.upload(`shots/upload?mod=${encodeURIComponent(m.id)}`, picture, picture.type || "application/octet-stream");
+      if (!r.ok) {
+        send.disabled = false;
+        return fail(r, "account.err-image");
+      }
+      say(`mine.shot-uploaded-${r.data.state}`);
+      load();
+    });
+    box.append(list, form);
+    return box;
+  };
+
+  /** Page text and screenshots, folded away until opened. */
+  const pageBox = (m) => {
+    const box = el("details", "", "own-page");
+    box.open = opened.has(m.id);
+    box.addEventListener("toggle", () => (box.open ? opened.add(m.id) : opened.delete(m.id)));
+    box.append(el("summary", t("mine.page", { n: m.shots.length })), pageForm(m), shotsBox(m));
+    return box;
+  };
+
   const card = (m) => {
     const box = el("article", "", "own-mod");
     const head = el("header");
@@ -155,7 +305,7 @@
     head.append(el("span", t("mods.downloads", { n: m.downloads }), "count"));
     if (m.listed && !m.hidden) {
       const view = el("a", t("mine.view"), "mini");
-      view.href = `mods.html#mod=${encodeURIComponent(m.id)}`;
+      view.href = `mod.html?id=${encodeURIComponent(m.id)}`;
       head.append(view);
     }
     if (!m.hidden) {
@@ -174,7 +324,7 @@
     }
     box.append(head);
     if (m.hidden_by_staff) box.append(el("p", t("mine.hidden-by-staff", { reason: m.hidden_reason }), "own-note"));
-    box.append(metaForm(m), versionsTable(m));
+    box.append(metaForm(m), pageBox(m), versionsTable(m));
     return box;
   };
 
