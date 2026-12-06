@@ -619,7 +619,7 @@ body.metro{background:#07204f;background-image:radial-gradient(ellipse 60% 40% a
 .mod-detail dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:20px 0 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);font-size:16px}
 .mod-detail dt,.mod-facts dt{padding-top:2px;font-weight:900;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--hl3)}
 .mod-detail dd,.mod-facts dd{margin:0;color:#e8f3ff;min-width:0}
-.mod-detail dd a,.mod-facts dd a{color:#fff;font-weight:700;text-decoration:underline 2px;text-underline-offset:3px}
+.mod-detail dd a,.mod-facts dd a{overflow-wrap:anywhere;color:#fff;font-weight:700;text-decoration:underline 2px;text-underline-offset:3px}
 .mod-detail code,.mod-facts code{font:500 14px ui-monospace,monospace;padding:2px 6px;border-radius:4px;background:rgba(0,0,0,.35);color:var(--grass-hi)}
 .mod-detail code.sha,.mod-facts code.sha{word-break:break-all}
 .mod-detail .copy,.mod-facts .copy{appearance:none;cursor:pointer;margin-left:6px;padding:3px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.6);font:800 12px var(--font);text-transform:uppercase;letter-spacing:.08em;color:#fff;background:rgba(255,255,255,.12)}
@@ -665,7 +665,16 @@ a.mod-card{text-decoration:none}
 .shot-strip button:hover,.shot-strip button:focus-visible{border-color:var(--grass-hi);transform:translateY(-3px);outline:0}
 .shot-strip img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .shot-strip span{display:block;padding:8px 12px;font-size:15px;color:#d9ecff}
-.mod-columns{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:32px;align-items:start}
+.mod-columns{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:32px;align-items:start;margin-top:28px}
+.mod-tabs{flex-wrap:wrap;margin-bottom:16px}
+.mod-tabs button{display:flex;align-items:center;gap:10px}
+.mod-tabs b{min-width:26px;padding:1px 8px;border-radius:999px;font-size:14px;letter-spacing:0;background:rgba(0,10,40,.35)}
+.mod-tabs b:empty{display:none}
+.mod-tabs button[aria-selected=true] b{color:#fff;background:#0a4a1c}
+.mod-about{padding:24px 28px 28px;border-radius:16px;background:rgba(3,16,52,.62);border:2px solid rgba(255,255,255,.16);box-shadow:0 12px 32px rgba(0,8,30,.35)}
+.mod-about .mod-long{margin-top:0}
+.mod-about .md{margin-top:18px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14)}
+.mod-about .md:empty{display:none}
 .mod-main,.mod-facts{min-width:0}
 .mod-facts{position:sticky;top:104px;padding:4px 20px 20px;border-radius:16px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.14)}
 .mod-facts dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:0;font-size:15px}
@@ -699,6 +708,7 @@ a.mod-card{text-decoration:none}
   .mod-columns{grid-template-columns:minmax(0,1fr)}
   .mod-facts{position:static}
   .mod-page h1{font-size:36px}
+  .mod-about{padding:18px 18px 22px}
 }
 
 /* Account and admin pages */

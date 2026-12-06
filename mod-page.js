@@ -1,5 +1,5 @@
-// A mod's own page (`mod.html?id=<id>`): header, screenshots, the long description, facts and
-// every live version with a search over them. The data comes from `api/mods/<id>`.
+// A mod's own page (`mod.html?id=<id>`): header, facts and three tabs: the long description,
+// the screenshots and every live version with a search. The data comes from `api/mods/<id>`.
 (() => {
   const M = window.MelonMods;
   const { t, esc } = M;
@@ -13,6 +13,8 @@
   let e = null;
   /** The screenshot the viewer shows. */
   let shown = 0;
+  /** Tab names, as the address's `#` keeps them. */
+  const TABS = ["about", "gallery", "files"];
 
   const fail = (key) => {
     status.dataset.i18n = key;
@@ -34,9 +36,22 @@
 <span class="soon-note">${esc(t("mods.install-soon"))}</span></div>`;
   };
 
+  /** Shows one tab; the gallery falls back to the description when the mod has no pictures. */
+  const open = (name, remember = true) => {
+    if (!TABS.includes(name) || (name === "gallery" && !e.shots?.length)) name = "about";
+    for (const b of document.querySelectorAll("[data-tab]")) {
+      const on = b.dataset.tab === name;
+      b.setAttribute("aria-selected", String(on));
+      b.tabIndex = on ? 0 : -1;
+      $(`#${b.getAttribute("aria-controls")}`).hidden = !on;
+    }
+    if (remember) history.replaceState(null, "", name === "about" ? location.pathname + location.search : `#${name}`);
+  };
+
   const shots = () => {
     const list = e.shots || [];
-    $(".mod-shots").hidden = list.length === 0;
+    $("#to-gallery").hidden = list.length === 0;
+    $("[data-count=gallery]").textContent = list.length;
     $(".shot-strip").innerHTML = list
       .map((s, i) => `<li><button data-shot="${i}" type="button"><img alt="${esc(s.caption || t("modpage.shot-alt", { n: i + 1, mod: e.name }))}" height="${esc(s.height)}" loading="lazy" src="${esc(s.url)}" width="${esc(s.width)}"/>${s.caption ? `<span>${esc(s.caption)}</span>` : ""}</button></li>`)
       .join("");
@@ -46,6 +61,7 @@
     const q = search.elements.q.value.trim().toLowerCase();
     const list = (e.versions || []).filter((v) => !q || v.version.toLowerCase().includes(q));
     const newest = e.versions?.[0]?.version;
+    $("[data-count=files]").textContent = e.versions?.length || 0;
     $(".versions-table tbody").innerHTML = list
       .map((v) => {
         const state = M.tag(v.verified ? t("mods.verified") : t("mods.unverified"), v.verified ? "ok" : "warn");
@@ -86,6 +102,21 @@
     if (!viewer.open) viewer.showModal();
   };
 
+  const tabs = $(".mod-tabs");
+  tabs.addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-tab]");
+    if (b) open(b.dataset.tab);
+  });
+  // Arrow keys move between the tabs that are shown, as a tab list should.
+  tabs.addEventListener("keydown", (ev) => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[ev.key];
+    if (!step) return;
+    const shownTabs = [...tabs.querySelectorAll("[data-tab]:not([hidden])")];
+    const next = shownTabs[(shownTabs.indexOf(document.activeElement) + step + shownTabs.length) % shownTabs.length];
+    open(next.dataset.tab);
+    next.focus();
+  });
+  window.addEventListener("hashchange", () => e && open(location.hash.slice(1), false));
   $(".shot-strip").addEventListener("click", (ev) => {
     const b = ev.target.closest("[data-shot]");
     if (b) show(Number(b.dataset.shot));
@@ -123,6 +154,7 @@
       delete status.dataset.i18n;
       article.hidden = false;
       render();
+      open(location.hash.slice(1), false);
     })
     .catch((code) => fail(code === 404 ? "modpage.missing" : "account.err-offline"));
 })();

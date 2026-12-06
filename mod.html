@@ -34,18 +34,24 @@
 <article class="mod-article" hidden>
 <header class="mod-hero"></header>
 
-<section class="mod-shots" hidden>
-<h2 class="sec" data-i18n="modpage.screenshots"></h2>
+<div class="mod-columns">
+<div class="mod-main">
+<div class="auth-tabs mod-tabs" role="tablist">
+<button aria-controls="tab-about" aria-selected="true" data-tab="about" id="to-about" role="tab" type="button"><span data-i18n="modpage.tab-about"></span></button>
+<button aria-controls="tab-gallery" aria-selected="false" data-tab="gallery" id="to-gallery" role="tab" type="button"><span data-i18n="modpage.tab-gallery"></span><b data-count="gallery"></b></button>
+<button aria-controls="tab-files" aria-selected="false" data-tab="files" id="to-files" role="tab" type="button"><span data-i18n="modpage.tab-files"></span><b data-count="files"></b></button>
+</div>
+
+<section aria-labelledby="to-about" class="mod-panel mod-about" id="tab-about" role="tabpanel">
+<p class="mod-long" data-lead=""></p>
+<div class="md" data-body=""></div>
+</section>
+
+<section aria-labelledby="to-gallery" class="mod-panel" hidden id="tab-gallery" role="tabpanel">
 <ul class="shot-strip"></ul>
 </section>
 
-<div class="mod-columns">
-<div class="mod-main">
-<h2 class="sec" data-i18n="modpage.about"></h2>
-<p class="mod-long" data-lead=""></p>
-<div class="md" data-body=""></div>
-
-<h2 class="sec" data-i18n="modpage.versions"></h2>
+<section aria-labelledby="to-files" class="mod-panel" hidden id="tab-files" role="tabpanel">
 <form class="market-bar version-bar" role="search">
 <label class="search"><span data-i18n="modpage.version-search"></span><input autocomplete="off" data-i18n-placeholder="modpage.version-hint" name="q" type="search"/></label>
 </form>
@@ -56,6 +62,7 @@
 </table>
 </div>
 <p class="admin-empty" data-no-versions="" data-i18n="modpage.no-versions" hidden></p>
+</section>
 </div>
 
 <aside class="mod-facts">

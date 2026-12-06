@@ -24,13 +24,34 @@
         : `<span aria-hidden="true" class="${cls}" style="--c1:${esc(e.colors?.[0] || "#5fd13a")};--c2:${esc(e.colors?.[1] || "#0a2a6b")}">${esc(initials(e.name))}</span>`
     }${vMark(e)}</span>`;
 
+  /** Sites a link is named after instead of showing its whole address. */
+  const SITES = [
+    ["github.com", "GitHub"], ["gitlab.com", "GitLab"], ["codeberg.org", "Codeberg"], ["bitbucket.org", "Bitbucket"],
+    ["sr.ht", "SourceHut"], ["modrinth.com", "Modrinth"], ["curseforge.com", "CurseForge"], ["discord.gg", "Discord"],
+    ["discord.com", "Discord"], ["youtube.com", "YouTube"], ["youtu.be", "YouTube"], ["wikipedia.org", "Wikipedia"],
+  ];
+  /** A link named after its site ("GitHub"), or its bare host; nothing for a non-web address. */
+  const link = (url) => {
+    let u;
+    try {
+      u = new URL(url);
+    } catch {
+      return "";
+    }
+    if (u.protocol !== "https:" && u.protocol !== "http:") return "";
+    const host = u.hostname.replace(/^www\./, "");
+    const site = SITES.find(([h]) => host === h || host.endsWith(`.${h}`));
+    return `<a class="site-link" href="${esc(u.href)}" rel="noopener nofollow" target="_blank" title="${esc(u.href)}">${esc(site ? site[1] : host)}</a>`;
+  };
+
   const tag = (label, cls = "") => `<i class="${cls}">${esc(label)}</i>`;
 
   /** The facts of an entry as `<dt>`/`<dd>` rows; `sha` is its SHA-256. */
   const facts = (e, sha) => {
     const row = (key, value) => (value ? `<dt>${esc(t(key))}</dt><dd>${value}</dd>` : "");
     const origin = e.origin || {};
-    const based = origin.original ? ` · <a href="${esc(origin.original)}" rel="noopener">${esc(t("mods.original-link"))}</a>` : "";
+    const original = origin.original && link(origin.original);
+    const based = original ? ` · ${esc(t("mods.original-link"))}: ${original}` : "";
     const requires = e.requires?.length
       ? e.requires.map((r) => `<code>${esc(r.id)} ${esc(r.version)}</code>`).join(" ")
       : esc(t("mods.requires-none"));
@@ -46,7 +67,7 @@ ${row("mods.updated", esc(date(e.updated)))}
 ${row("mods.size", esc(bytes(e.size)))}
 ${row("mods.license", esc(e.license))}
 ${row("mods.permissions", (e.permissions || []).map((p) => `<code>${esc(p)}</code>`).join(" "))}
-${row("mods.source", e.source ? `<a href="${esc(e.source)}" rel="noopener nofollow">${esc(e.source)}</a>` : "")}
+${row("mods.source", e.source && link(e.source))}
 ${row("mods.signature", e.signature ? `minisign · <a href="api/mods/key" rel="noopener">${esc(t("mods.signature-key"))}</a>` : "")}
 ${row("mods.sha", sha ? `<code class="sha">${esc(sha)}</code> <button class="copy" data-copy="${esc(sha)}" type="button">${esc(t("mods.copy"))}</button>` : "")}`;
   };
@@ -58,5 +79,5 @@ ${row("mods.sha", sha ? `<code class="sha">${esc(sha)}</code> <button class="cop
       if (copy) navigator.clipboard?.writeText(copy.dataset.copy).then(() => { copy.textContent = t("mods.copied"); });
     });
 
-  window.MelonMods = { t, lang, esc, number, date, bytes, text, vanilla, icon, tag, facts, copyButtons };
+  window.MelonMods = { t, lang, esc, number, date, bytes, text, vanilla, icon, link, tag, facts, copyButtons };
 })();
