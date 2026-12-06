@@ -646,3 +646,71 @@ body.metro{background:#07204f;background-image:radial-gradient(ellipse 60% 40% a
   .mod-detail{padding:20px}
   .mod-detail header{flex-direction:column;align-items:flex-start}
 }
+
+/* Account and admin pages */
+.auth [hidden],.admin-page [hidden]{display:none!important}
+.auth-page main,.admin-page main{min-height:100vh;padding-top:120px}
+.admin-page h1{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px;font-size:56px}
+.admin-page h1 small{margin:0;font-size:24px}
+.auth{display:flex;flex-direction:column;gap:16px;max-width:560px;margin:0 auto}
+.auth-msg{padding:12px 16px;border-radius:12px;font-weight:600;font-size:17px;line-height:1.4;color:#fff;background:rgba(95,209,58,.16);border:1px solid var(--grass-hi)}
+.auth-msg.err{background:rgba(255,61,90,.16);border-color:#ff9aaa}
+.auth-msg a{color:var(--sun);font-weight:800}
+.auth-tabs{display:flex;gap:8px}
+.auth-tabs button{flex:1;appearance:none;cursor:pointer;padding:12px 16px;border:2px solid rgba(255,255,255,.14);border-radius:12px;font:800 17px var(--font);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.08)}
+.auth-tabs button:hover{border-color:rgba(255,255,255,.5)}
+.auth-tabs button[aria-selected=true]{color:#0a4a1c;border-color:#fff;background:linear-gradient(180deg,#d6ff9a,#5fd13a)}
+.admin .auth-tabs{margin-bottom:20px;max-width:640px}
+.form{display:flex;flex-direction:column;gap:12px;padding:28px;border-radius:16px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.14)}
+.form h1,.form h2{font-weight:900;font-size:30px;text-transform:uppercase}
+.form>p{font-weight:300;font-size:18px;line-height:1.4;color:#d9ecff}
+.form label{display:flex;flex-direction:column;gap:6px;padding:10px 14px;border-radius:12px;background:rgba(0,10,40,.25);border:2px solid rgba(255,255,255,.14)}
+.form label:focus-within{border-color:var(--grass-hi)}
+.form label>span{font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--hl3)}
+.form input,.form textarea{width:100%;padding:6px 2px;border:0;font:600 18px var(--font);color:#fff;background:transparent;outline:0;resize:vertical}
+.form small{font-size:14px;color:#bcd8f5}
+.form .btn{align-self:flex-start;margin-top:8px}
+.form .btn:disabled{opacity:.6;cursor:wait}
+.form .links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;font-size:16px}
+.form .links a{color:var(--hl3);text-decoration:underline;text-underline-offset:3px}
+.form .links a:hover{color:#fff}
+.form .row{display:flex;justify-content:flex-end;gap:12px}
+.profile{display:flex;flex-direction:column;gap:16px}
+.profile header{padding:24px 28px;border-radius:16px;background:linear-gradient(135deg,rgba(95,209,58,.25),rgba(47,155,255,.2));border:2px solid rgba(255,255,255,.3)}
+.profile h1{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;font-size:44px}
+.profile h1 small{margin:0;font-size:20px;color:var(--sun)}
+.profile header p{margin-top:6px;font-size:17px;color:#d9ecff}
+.profile-actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn.danger{border-color:#7a0a1c;background:linear-gradient(180deg,#ff8a9a,#e0243f);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 5px 0 #7a0a1c}
+.admin-bar{grid-template-columns:minmax(0,1fr);max-width:640px}
+.table-wrap{overflow-x:auto;border-radius:14px;border:2px solid rgba(255,255,255,.14)}
+.admin-table{width:100%;border-collapse:collapse;font-size:16px}
+.admin-table th{padding:12px 14px;text-align:left;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--hl3);background:rgba(0,10,40,.35)}
+.admin-table td{padding:10px 14px;vertical-align:middle;border-top:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05)}
+.admin-table tr:hover td{background:rgba(255,255,255,.1)}
+.admin-table .name{font-weight:800}
+.admin-table .mail{color:#d9ecff;word-break:break-all}
+.admin-table .tag,.admin-table .rank{vertical-align:middle}
+.admin-table small{display:block;margin-top:4px;color:#ffc2cc;font-size:13px}
+.admin-table select{padding:6px 8px;border-radius:8px;border:2px solid rgba(255,255,255,.3);font:700 15px var(--font);color:#fff;background:rgba(0,10,40,.4)}
+.admin-table select option{color:#0a2a6b}
+.admin-table .actions{text-align:right;white-space:nowrap}
+.tag,.rank{display:inline-block;padding:3px 9px;border-radius:6px;font-weight:800;font-size:13px;letter-spacing:.04em;color:#e8f3ff;background:rgba(0,10,40,.35);border:1px solid rgba(169,212,255,.25)}
+.tag.ok{color:#0a4a1c;background:var(--grass-hi);border-color:#fff}
+.tag.warn{color:#fff;background:#e0243f;border-color:#ff9aaa}
+.rank.r-admin{color:#3a2600;background:var(--sun);border-color:#fff}
+.rank.r-moderator{color:#fff;background:var(--crystal);border-color:#d6caff}
+.rank.r-trusted{color:#0a4a1c;background:var(--grass-hi);border-color:#fff}
+.mini{appearance:none;cursor:pointer;padding:6px 14px;border-radius:8px;border:2px solid rgba(255,255,255,.5);font:800 14px var(--font);letter-spacing:.04em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.12)}
+.mini:hover{background:rgba(255,255,255,.25)}
+.mini.danger{border-color:#ff9aaa;background:rgba(224,36,63,.5)}
+.mini.danger:hover{background:#e0243f}
+.admin-empty{padding:24px;text-align:center;color:#d9ecff}
+.ban-dialog{width:min(520px,94vw)}
+.ban-dialog .form{border:0;border-radius:0}
+@media (max-width:640px){
+  .auth-page main,.admin-page main{padding-top:104px}
+  .admin-page h1{font-size:40px}
+  .form{padding:20px}
+  .profile h1{font-size:34px}
+}
