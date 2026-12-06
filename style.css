@@ -719,6 +719,38 @@ body.metro{background:#07204f;background-image:radial-gradient(ellipse 60% 40% a
 .legal code{font-size:16px;color:var(--hl1)}
 .legal mark{padding:0 4px;border-radius:4px;color:#3a2600;background:var(--sun)}
 .legal .fine{margin-top:28px;font-size:15px;color:#bcd8f5}
+.mini.ok{color:#0a4a1c;border-color:#fff;background:var(--grass-hi)}
+.mini.ok:hover{background:#d6ff9a}
+.mini:disabled{opacity:.5;cursor:not-allowed}
+a.mini{display:inline-block;text-decoration:none}
+/* My mods and the review queue */
+.mine{display:flex;flex-direction:column;gap:20px}
+.upload-form{max-width:760px}
+.upload-form input[type=file]{font-size:16px}
+.issues{margin:0;padding:14px 18px 14px 40px;border-radius:12px;font:500 15px/1.5 ui-monospace,monospace;color:#ffe0e6;background:rgba(224,36,63,.12);border:1px solid #ff9aaa}
+.mine-list-title{margin-top:12px;font-weight:900;font-size:30px;text-transform:uppercase}
+.mine-list,.review-list{display:flex;flex-direction:column;gap:16px}
+.own-mod,.review-card{display:flex;flex-direction:column;gap:14px;padding:20px 24px;border-radius:16px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.14)}
+.own-mod header,.review-card header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.own-mod h3,.review-card h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-right:auto;font-weight:900;font-size:24px}
+.own-mod h3 code,.review-card h3 code{font:600 15px ui-monospace,monospace;color:var(--hl3)}
+.own-mod .count{font-size:15px;color:#d9ecff}
+.own-note{padding:8px 12px;border-radius:8px;font-size:16px;background:rgba(224,36,63,.16);border:1px solid #ff9aaa}
+.own-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;font-size:15px}
+.own-meta>*>span:first-child{font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--hl3)}
+.cats-pick{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.pick{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:8px;cursor:pointer;background:rgba(0,10,40,.3);border:1px solid rgba(169,212,255,.25)}
+.pick:has(input:checked){color:#0a4a1c;background:var(--grass-hi);border-color:#fff}
+.tags-pick{display:flex;align-items:center;gap:10px;flex:1;min-width:280px}
+.tags-pick input{flex:1;padding:6px 10px;border-radius:8px;border:2px solid rgba(255,255,255,.25);font:600 15px var(--font);color:#fff;background:rgba(0,10,40,.35)}
+.review-desc{font-weight:300;font-size:17px;color:#d9ecff}
+.review-card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0;font-size:15px}
+.review-card dt{font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--hl3);padding-top:2px}
+.review-card dd{margin:0;word-break:break-all;color:#e8f3ff}
+.review-card dd a{color:var(--sun);text-decoration:underline}
+.review-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.review-actions textarea{flex:1;min-width:280px;padding:6px 10px;border-radius:8px;border:2px solid rgba(255,255,255,.25);font:500 15px var(--font);color:#fff;background:rgba(0,10,40,.35);resize:vertical}
+.review-actions .fine{font-size:15px;color:#ffc2cc}
 @media (max-width:640px){
   .auth-page main,.admin-page main{padding-top:104px}
   .legal{padding:20px}

@@ -34,6 +34,7 @@
 <div class="auth-tabs" role="tablist">
 <button aria-selected="true" data-tab="users" role="tab" type="button"><span data-i18n="admin.tab-users"></span></button>
 <button aria-selected="false" data-tab="review" data-perm="review" role="tab" type="button"><span data-i18n="admin.tab-review"></span></button>
+<button aria-selected="false" data-tab="mods" data-perm="review" role="tab" type="button"><span data-i18n="admin.tab-mods"></span></button>
 <button aria-selected="false" data-tab="audit" data-perm="audit" role="tab" type="button"><span data-i18n="admin.tab-audit"></span></button>
 </div>
 
@@ -54,7 +55,25 @@
 </section>
 
 <section data-panel="review" hidden>
-<p class="preview-bar" data-i18n-html="admin.review-soon"></p>
+<p class="fine" data-i18n-html="admin.review-text"></p>
+<div class="review-list"></div>
+<p class="admin-empty" data-i18n="admin.review-empty" hidden></p>
+</section>
+
+<section data-panel="mods" hidden>
+<form class="market-bar admin-bar" role="search">
+<label class="search"><span data-i18n="admin.search"></span><input autocomplete="off" data-i18n-placeholder="admin.mods-search-hint" name="q" type="search"/></label>
+</form>
+<div class="table-wrap">
+<table class="admin-table">
+<thead><tr>
+<th data-i18n="admin.col-mod"></th><th data-i18n="admin.col-owner"></th><th data-i18n="mine.col-version"></th>
+<th data-i18n="admin.col-state"></th><th data-i18n="mine.col-downloads"></th><th data-i18n="admin.col-since"></th><th></th>
+</tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<p class="admin-empty" data-i18n="admin.no-mods" hidden></p>
 </section>
 
 <section data-panel="audit" hidden>

@@ -1,4 +1,4 @@
-// Admin menu: accounts with rank and ban buttons, the review queue (later) and the audit log.
+// Admin menu: accounts with rank and ban buttons, the upload review, all mods and the audit log.
 (() => {
   const api = window.MelonApi;
   const t = (key, values) => window.MelonText(key, values);
@@ -8,6 +8,8 @@
   let tab = "users";
   let users = [];
   let entries = [];
+  let queue = [];
+  let mods = [];
 
   /** An element with text content (never HTML, the data comes from users). */
   const el = (tag, text = "", cls = "") => {
@@ -45,6 +47,8 @@
     for (const b of document.querySelectorAll("[data-tab]")) b.setAttribute("aria-selected", String(b.dataset.tab === name));
     for (const s of document.querySelectorAll("[data-panel]")) s.hidden = s.dataset.panel !== name;
     if (name === "audit") loadAudit();
+    if (name === "review") loadReview();
+    if (name === "mods") loadMods();
   };
 
   const roleCell = (u) => {
@@ -166,7 +170,174 @@
     renderAudit();
   };
 
+  const mb = (n) => `${(n / 1048576).toLocaleString(window.MelonText.lang(), { maximumFractionDigits: 2 })} MB`;
+  const button = (key, cls, run) => {
+    const b = el("button", t(key), cls);
+    b.type = "button";
+    b.addEventListener("click", run);
+    return b;
+  };
+  /** A link only for https addresses; the manifest check already demands that. */
+  const link = (href, text) => {
+    if (!/^https:\/\//.test(href || "")) return el("span", href || "–");
+    const a = el("a", text || href);
+    a.href = href;
+    a.rel = "noopener noreferrer nofollow";
+    a.target = "_blank";
+    return a;
+  };
+
+  /** What a version brings, from its manifest, as rows of the review card. */
+  const facts = (v) => {
+    const m = v.manifest;
+    const info = m.mod;
+    const p = m.provides || {};
+    const dl = el("dl");
+    const row = (key, value) => {
+      if (value === "" || value === undefined || value === null) return;
+      dl.append(el("dt", t(key)));
+      const dd = el("dd");
+      dd.append(typeof value === "string" ? el("span", value) : value);
+      dl.append(dd);
+    };
+    row("admin.r-uploader", v.uploader || "–");
+    row("admin.r-date", time(v.created_at));
+    row("mods.size", mb(v.size));
+    row("mods.sha", v.sha256);
+    row("mods.side-label", t(`mods.side-${info.side || "both"}`));
+    row("mods.code", t(`mods.code-${v.code}`));
+    const origin = el("span", t(`mods.origin-${m.origin.kind || "original"}`) + " · " + t(`mods.ai-${m.origin.ai}`));
+    if (m.origin.original) origin.append(" · ", link(m.origin.original));
+    row("mods.origin", origin);
+    row("mods.license", info.license || "");
+    if (info.source) row("mods.source", link(info.source));
+    row("mods.permissions", (info.permissions || []).join(", "));
+    const parts = [
+      p.assets && "assets/", p.datapack && "data/", p.config && "config.toml",
+      ...(p.wasm?.client || []).map((n) => `wasm client: ${n}`), ...(p.wasm?.server || []).map((n) => `wasm server: ${n}`),
+      p.native && `native: ${p.native.source ? "src/" : ""} ${(p.native.prebuilt || []).join(", ")}`.trim(),
+    ].filter(Boolean);
+    row("admin.r-provides", parts.join(" · "));
+    const deps = Object.entries(m.dependencies || {}).map(([id, d]) => `${id} ${typeof d === "string" ? d : `${d.version}${d.optional ? " (optional)" : ""}`}`);
+    row("mods.requires", deps.join(", "));
+    return dl;
+  };
+
+  const reviewCard = (v) => {
+    const box = el("article", "", "review-card");
+    const head = el("header");
+    const title = el("h3", v.name);
+    title.append(el("code", `${v.mod_id} ${v.version}`));
+    head.append(title, el("span", t(v.new_mod ? "admin.r-new" : "admin.r-update"), v.new_mod ? "state warn" : "state"));
+    if (v.state === "live") head.append(el("span", t("mine.state-unverified"), "state"));
+    if (v.code === "native") head.append(el("span", t("admin.r-native"), "state warn"));
+    box.append(head);
+    if (v.manifest.mod.description) box.append(el("p", v.manifest.mod.description, "review-desc"));
+    box.append(facts(v));
+    const actions = el("div", "", "review-actions");
+    const file = el("a", t("admin.r-download"), "mini");
+    file.href = `api/admin/review/${v.id}/file`;
+    file.download = "";
+    actions.append(file);
+    if (v.own && !can("super")) {
+      actions.append(el("span", t("admin.r-own"), "fine"));
+    } else {
+      const note = el("textarea");
+      note.rows = 2;
+      note.maxLength = 1000;
+      note.placeholder = t("admin.r-note");
+      const decide = async (action) => {
+        if (action === "reject" && !note.value.trim()) {
+          note.focus();
+          return flash("admin.r-note-needed");
+        }
+        const r = await api.post(`admin/review/${v.id}`, { action, note: note.value });
+        if (!r.ok) flash(`account.err-${r.data.error || "internal"}`);
+        loadReview();
+      };
+      actions.append(note);
+      if (v.state === "pending") {
+        actions.append(button("admin.r-approve", "mini ok", () => decide("approve")), button("admin.r-reject", "mini danger", () => decide("reject")));
+      } else {
+        actions.append(button("admin.r-verify", "mini ok", () => decide("verify")));
+      }
+    }
+    box.append(actions);
+    return box;
+  };
+
+  const renderReview = () => {
+    const list = $(".review-list");
+    list.textContent = "";
+    for (const v of queue) list.append(reviewCard(v));
+    $("[data-panel=review] .admin-empty").hidden = queue.length > 0;
+  };
+
+  const loadReview = async () => {
+    const r = await api.get("admin/review");
+    if (!r.ok) return flash(`account.err-${r.data.error || "internal"}`);
+    queue = r.data.versions;
+    renderReview();
+  };
+
+  const modState = (m) => {
+    if (m.hidden_at) return el("span", t("mine.hidden"), "state warn");
+    if (m.listed_at) return el("span", t("mine.listed"), "state ok");
+    return el("span", t("mine.waiting"), "state");
+  };
+
+  const renderMods = () => {
+    const body = $("[data-panel=mods] tbody");
+    body.textContent = "";
+    for (const m of mods) {
+      const tr = el("tr");
+      const state = el("td");
+      state.append(modState(m));
+      if (m.hidden_reason) state.append(el("small", m.hidden_reason));
+      const actions = el("td", "", "actions");
+      if (m.hidden_at) {
+        actions.append(button("mine.unhide", "mini", async () => {
+          const r = await api.post(`mods/${m.id}/unhide`);
+          if (!r.ok) flash(`account.err-${r.data.error || "internal"}`);
+          loadMods();
+        }));
+      } else {
+        actions.append(button("mine.hide", "mini danger", async () => {
+          const reason = window.prompt(t("admin.hide-reason", { id: m.id }));
+          if (!reason || !reason.trim()) return;
+          const r = await api.post(`mods/${m.id}/hide`, { reason });
+          if (!r.ok) flash(`account.err-${r.data.error || "internal"}`);
+          loadMods();
+        }));
+      }
+      if (can("super")) {
+        actions.append(button("admin.purge", "mini danger", async () => {
+          if (window.prompt(t("admin.purge-confirm", { id: m.id })) !== m.id) return;
+          const r = await api.post(`mods/${m.id}/purge`);
+          if (!r.ok) flash(`account.err-${r.data.error || "internal"}`);
+          loadMods();
+        }));
+      }
+      tr.append(el("td", m.id, "name"), el("td", m.owner), el("td", m.latest || "–"), state, el("td", String(m.downloads)), el("td", date(m.created_at)), actions);
+      body.append(tr);
+    }
+    $("[data-panel=mods] .admin-empty").hidden = mods.length > 0;
+  };
+
+  const loadMods = async () => {
+    const q = $("[data-panel=mods] [name=q]").value;
+    const r = await api.get(`admin/mods?q=${encodeURIComponent(q)}`);
+    if (!r.ok) return flash(`account.err-${r.data.error || "internal"}`);
+    mods = r.data.mods;
+    renderMods();
+  };
+
   let typing;
+  $("[data-panel=mods] form").addEventListener("submit", (e) => e.preventDefault());
+  $("[data-panel=mods] [name=q]").addEventListener("input", () => {
+    clearTimeout(typing);
+    typing = setTimeout(loadMods, 250);
+  });
   $("[data-panel=users] form").addEventListener("submit", (e) => e.preventDefault());
   $("[data-panel=users] [name=q]").addEventListener("input", () => {
     clearTimeout(typing);
@@ -178,6 +349,8 @@
     $("[data-me-line]").textContent = `${me.name} · ${t(me.superuser ? "account.superuser" : `account.role-${me.role}`)}`;
     renderUsers();
     renderAudit();
+    renderReview();
+    renderMods();
   });
 
   const start = async () => {

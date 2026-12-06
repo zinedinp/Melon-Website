@@ -1,16 +1,16 @@
 // The mods page: search, filters, cards and a detail view over a mod catalog.
 //
-// The official mod source does not exist yet, so `source` is empty and the page shows the
-// examples below, each marked as one. Once the catalog is on the CDN, point `source` at it:
-// it is a JSON object `{ "mods": [entry, ...] }`, every entry shaped like the examples (the
-// fields follow melon-mod.toml: id, name, version, api, side, origin, plus what the portal adds).
+// The catalog comes from the portal (`api/mods`): a JSON object `{ "mods": [entry, ...] }`,
+// every entry shaped like the examples (the fields follow melon-mod.toml: id, name, version,
+// api, side, origin, plus what the portal adds). While it lists nothing, or cannot be reached,
+// the page shows the examples below, each marked as one.
 // `vanilla: true` marks a port that matches its Java original; only ports show it.
 (() => {
   const t = (key, values) => (window.MelonText ? window.MelonText(key, values) : key);
   const lang = () => (window.MelonText ? window.MelonText.lang() : "de");
 
-  /** The catalog URL, e.g. `${window.MelonSite.cdn}/mods/index.json`. Empty: show the examples. */
-  const source = "";
+  /** The catalog URL. Empty: show the examples. */
+  const source = "api/mods";
   /** Cards shown before "Load more". */
   const PAGE = 6;
 
@@ -183,13 +183,15 @@ ${row("mods.vanilla", vanilla(e) ? esc(t("mods.vanilla-yes")) : "")}
 ${row("mods.requires", requires)}
 ${row("mods.updated", esc(date(e.updated)))}
 ${row("mods.size", esc(bytes(e.size)))}
-${row("mods.source", e.source ? `<a href="${esc(e.source)}" rel="noopener">${esc(e.source)}</a>` : "")}
+${row("mods.license", esc(e.license))}
+${row("mods.permissions", (e.permissions || []).map((p) => `<code>${esc(p)}</code>`).join(" "))}
+${row("mods.source", e.source ? `<a href="${esc(e.source)}" rel="noopener nofollow">${esc(e.source)}</a>` : "")}
 ${row("mods.sha", sha ? `<code class="sha">${esc(sha)}</code> <button class="copy" data-copy="${esc(sha)}" type="button">${esc(t("mods.copy"))}</button>` : "")}
 </dl>
 ${e.code === "native" ? `<p class="mod-warn">${esc(t("mods.native-warn"))}</p>` : ""}
 <div class="btns"><button class="btn sm" disabled type="button"><span class="tri"></span>${esc(t("mods.install"))}</button>
-<button class="btn sm glass" disabled type="button">${esc(t("mods.download"))}</button>
-<span class="soon-note">${esc(t("mods.soon"))}</span></div>`;
+${e.download ? `<a class="btn sm glass" download href="${esc(e.download)}">${esc(t("mods.download"))}</a>` : `<button class="btn sm glass" disabled type="button">${esc(t("mods.download"))}</button>`}
+<span class="soon-note">${esc(t(e.download ? "mods.install-soon" : "mods.soon"))}</span></div>`;
     current = e;
     if (!viewer.open) viewer.showModal();
   };
@@ -253,10 +255,15 @@ ${e.code === "native" ? `<p class="mod-warn">${esc(t("mods.native-warn"))}</p>` 
     ? fetch(source, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((c) => c.mods || [])
     : Promise.resolve(examples);
   load
-    .catch(() => examples)
+    .catch(() => [])
     .then((list) => {
-      entries = list;
+      entries = list.length ? list : examples;
+      $(".preview-bar").hidden = list.length > 0;
       apis();
       render();
+      // `mods.html#mod=<id>` opens that mod, e.g. from the author's own page.
+      const wanted = new URLSearchParams(location.hash.slice(1)).get("mod");
+      const e = wanted && entries.find((x) => x.id === wanted);
+      if (e) open(e);
     });
 })();
