@@ -170,7 +170,11 @@
     renderAudit();
   };
 
-  const mb = (n) => `${(n / 1048576).toLocaleString(window.MelonText.lang(), { maximumFractionDigits: 2 })} MB`;
+  // Binary units, so the limits read as the round 32 MB and 256 MB they are.
+  const mb = (n) =>
+    n < 1048576
+      ? `${Math.max(1, Math.round(n / 1024))} KB`
+      : `${(n / 1048576).toLocaleString(window.MelonText.lang(), { maximumFractionDigits: 1 })} MB`;
   const button = (key, cls, run) => {
     const b = el("button", t(key), cls);
     b.type = "button";

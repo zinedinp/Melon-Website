@@ -91,7 +91,7 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const number = (n) => new Intl.NumberFormat(lang(), { notation: "compact", maximumFractionDigits: 1 }).format(n);
   const date = (d) => new Intl.DateTimeFormat(lang(), { dateStyle: "medium" }).format(new Date(d));
-  const bytes = (n) => (n >= 1e6 ? `${(n / 1e6).toLocaleString(lang(), { maximumFractionDigits: 1 })} MB` : `${Math.round(n / 1e3)} KB`);
+  const bytes = (n) => (n >= 1e6 ? `${(n / 1e6).toLocaleString(lang(), { maximumFractionDigits: 1 })} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`);
   const text = (e) => (typeof e.description === "string" ? e.description : e.description?.[lang()] || e.description?.en || "");
   /** A port that matches its Java original: in theory it joins modded Java servers running that. */
   const vanilla = (e) => Boolean(e.vanilla) && e.origin?.kind === "port";
@@ -211,6 +211,15 @@ ${e.download ? `<a class="btn sm glass" download href="${esc(e.download)}">${esc
       select.insertAdjacentHTML("beforeend", `<option data-api value="${esc(api)}">API ${esc(api)}</option>`);
     }
   };
+
+  // An icon that does not load falls back to the initials on the mod's colours.
+  document.addEventListener("error", (ev) => {
+    const img = ev.target;
+    if (!(img instanceof HTMLImageElement) || !img.matches(".mod-icon")) return;
+    const e = entries?.find((x) => x.icon && img.src.endsWith(x.icon));
+    const box = img.closest(".icon-box");
+    if (e && box) box.outerHTML = icon({ ...e, icon: "" }, img.className);
+  }, true);
 
   form.addEventListener("input", () => { shown = PAGE; render(); });
   form.addEventListener("submit", (ev) => ev.preventDefault());

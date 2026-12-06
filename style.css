@@ -743,6 +743,7 @@ a.mini{display:inline-block;text-decoration:none}
 .pick:has(input:checked){color:#0a4a1c;background:var(--grass-hi);border-color:#fff}
 .tags-pick{display:flex;align-items:center;gap:10px;flex:1;min-width:280px}
 .tags-pick input{flex:1;padding:6px 10px;border-radius:8px;border:2px solid rgba(255,255,255,.25);font:600 15px var(--font);color:#fff;background:rgba(0,10,40,.35)}
+.admin [data-panel=review]>.fine{margin-bottom:16px;font-size:17px;color:#d9ecff}
 .review-desc{font-weight:300;font-size:17px;color:#d9ecff}
 .review-card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0;font-size:15px}
 .review-card dt{font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--hl3);padding-top:2px}

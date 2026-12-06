@@ -16,7 +16,11 @@
     return e;
   };
   const date = (s) => new Date(s * 1000).toLocaleDateString(window.MelonText.lang(), { dateStyle: "medium" });
-  const mb = (n) => `${(n / 1048576).toLocaleString(window.MelonText.lang(), { maximumFractionDigits: 1 })} MB`;
+  // Binary units, so the limits read as the round 32 MB and 256 MB they are.
+  const mb = (n) =>
+    n < 1048576
+      ? `${Math.max(1, Math.round(n / 1024))} KB`
+      : `${(n / 1048576).toLocaleString(window.MelonText.lang(), { maximumFractionDigits: 1 })} MB`;
   const button = (key, cls, run) => {
     const b = el("button", t(key), cls);
     b.type = "button";
@@ -86,7 +90,7 @@
       const actions = el("td", "", "actions");
       if (v.state === "pending" || v.state === "rejected") {
         actions.append(button("mine.withdraw", "mini danger", async () => {
-          if (!window.confirm(t("mine.withdraw-confirm", { version: v.version }))) return;
+          if (!window.confirm(t("mine.withdraw-confirm", { modver: v.version }))) return;
           const r = await api.post(`my/versions/${v.id}/withdraw`);
           if (!r.ok) return fail(r);
           load();
@@ -207,7 +211,7 @@
       const r = await api.upload("mods/upload", file);
       if (!r.ok) return fail(r);
       form.reset();
-      say(`mine.uploaded-${r.data.state}`, "ok", { id: r.data.id, version: r.data.version });
+      say(`mine.uploaded-${r.data.state}`, "ok", { id: r.data.id, modver: r.data.version });
     } finally {
       submit.disabled = false;
       await load();
