@@ -3,22 +3,25 @@
   const NAME = "melon-account";
   const store = (fn) => { try { return fn(localStorage); } catch { return null; } };
 
-  /** JSON request; resolves to { ok, status, data } and never throws for HTTP errors. */
-  const call = async (path, body, method = body === undefined ? "GET" : "POST") => {
+  /** A request; resolves to { ok, status, data } and never throws for HTTP errors. */
+  const send = async (path, init) => {
     try {
-      const res = await fetch(`api/${path}`, {
-        method,
-        credentials: "same-origin",
-        headers: body === undefined ? {} : { "Content-Type": "application/json" },
-        body: body === undefined ? undefined : JSON.stringify(body),
-      });
+      const res = await fetch(`api/${path}`, { credentials: "same-origin", ...init });
       const data = await res.json().catch(() => ({}));
       if (res.status === 401) remember(null);
+      // Too large for nginx or the portal: neither answers with JSON then.
+      if (res.status === 413) data.error = "too-large";
       return { ok: res.ok, status: res.status, data };
     } catch {
       return { ok: false, status: 0, data: { error: "offline" } };
     }
   };
+
+  /** JSON request: GET without a body, POST with one. */
+  const call = (path, body) =>
+    body === undefined
+      ? send(path, { method: "GET" })
+      : send(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 
   /** Remembers the logged-in name for the nav; the session itself lives in an HttpOnly cookie. */
   const remember = (name) => {
@@ -42,6 +45,8 @@
   window.MelonApi = {
     get: (path) => call(path),
     post: (path, body = {}) => call(path, body),
+    /** Sends a file as the raw request body, e.g. a mod zip. */
+    upload: (path, file) => send(path, { method: "POST", headers: { "Content-Type": "application/zip" }, body: file }),
     remember,
     /** The account behind the session, or null. */
     me: async () => {

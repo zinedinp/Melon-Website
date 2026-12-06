@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title data-i18n="mine.title">Meine Mods · MelonMC</title>
+<meta content="noindex" name="robots"/>
+<meta content="#2f9bff" name="theme-color"/>
+<link href="logo.svg" rel="icon" type="image/svg+xml"/>
+<link href="style.css" rel="stylesheet"/>
+<script defer src="site.js"></script>
+<script defer src="text/de.js"></script>
+<script defer src="text/en.js"></script>
+<script defer src="i18n.js"></script>
+<script defer src="api.js"></script>
+<script defer src="my-mods.js"></script>
+</head>
+<body class="metro admin-page">
+<nav class="nav">
+<a class="brand" href="index.html"><img alt="" src="logo.svg"/><span data-i18n="common.melonmc"></span></a>
+<button aria-expanded="false" class="menu" data-i18n-aria="common.menu" type="button"><i></i></button>
+<ul><li><a data-i18n="common.installation" href="install.html"></a></li><li><a data-i18n="common.features" href="features.html"></a></li><li><a data-i18n="common.mods" href="mods.html"></a></li><li><a data-i18n="common.gallery" href="gallery.html"></a></li><li><a data-i18n="common.faq" href="faq.html"></a></li><li><a data-i18n="common.build-nav" href="play.html"></a></li><li><a data-account="" data-i18n="common.account" href="account.html"></a></li></ul>
+<div aria-label="Language" class="lang" role="group"></div>
+<a class="btn sm" href="install.html"><span class="tri"></span><span data-i18n="common.download"></span></a>
+</nav>
+<main>
+<header class="market-head">
+<h1><span data-i18n="mine.heading"></span><small data-me-line=""></small></h1>
+</header>
+
+<p class="auth-msg err" data-denied="" hidden></p>
+
+<div class="mine" hidden>
+<p aria-live="polite" class="auth-msg" data-msg="" hidden></p>
+<ul class="issues" data-issues="" hidden></ul>
+
+<form class="form upload-form" data-upload="">
+<h2 data-i18n="mine.upload-title"></h2>
+<p data-i18n-html="mine.upload-text"></p>
+<p class="preview-bar" data-blocked="" data-i18n-html="mine.blocked" hidden></p>
+<label><span data-i18n="mine.file"></span><input accept=".zip,application/zip" name="file" required type="file"/></label>
+<p class="fine" data-usage=""></p>
+<button class="btn sm" type="submit"><span data-i18n="mine.upload"></span></button>
+<p class="fine" data-i18n-html="mine.rules"></p>
+</form>
+
+<h2 class="mine-list-title" data-i18n="mine.list-title"></h2>
+<p class="admin-empty" data-empty="" data-i18n="mine.empty" hidden></p>
+<div class="mine-list"></div>
+</div>
+
+<a class="back" data-i18n="admin.back" href="account.html"></a>
+</main>
+</body>
+</html>
