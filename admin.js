@@ -217,14 +217,18 @@
     row("mods.license", info.license || "");
     if (info.source) row("mods.source", link(info.source));
     row("mods.permissions", (info.permissions || []).join(", "));
+    const native = p.native?.modules || [];
+    const modules = ["client", "server"].flatMap((side) =>
+      (p.modules?.[side] || []).map((n) => `${native.includes(`${side}/${n}`) ? "native" : "wasm"} ${side}: ${n}`));
     const parts = [
-      p.assets && "assets/", p.datapack && "data/", p.config && "config.toml",
-      ...(p.wasm?.client || []).map((n) => `wasm client: ${n}`), ...(p.wasm?.server || []).map((n) => `wasm server: ${n}`),
-      p.native && `native: ${p.native.source ? "src/" : ""} ${(p.native.prebuilt || []).join(", ")}`.trim(),
+      p.assets && "assets/", p.datapack && "data/", p.config && "config.toml", ...modules,
+      p.native && `native: ${p.native.source ? "source" : ""} ${(p.native.prebuilt || []).join(", ")}`.trim(),
     ].filter(Boolean);
     row("admin.r-provides", parts.join(" · "));
+    if (info.side === "both") row("mods.client", t(`mods.client-${info.client || "required"}`));
     const deps = Object.entries(m.dependencies || {}).map(([id, d]) => `${id} ${typeof d === "string" ? d : `${d.version}${d.optional ? " (optional)" : ""}`}`);
     row("mods.requires", deps.join(", "));
+    row("mods.incompatible", Object.entries(m.incompatible || {}).map(([id, r]) => `${id} ${r}`).join(", "));
     return dl;
   };
 

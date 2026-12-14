@@ -52,17 +52,30 @@
     const origin = e.origin || {};
     const original = origin.original && link(origin.original);
     const based = original ? ` · ${esc(t("mods.original-link"))}: ${original}` : "";
-    const requires = e.requires?.length
-      ? e.requires.map((r) => `<code>${esc(r.id)} ${esc(r.version)}</code>`).join(" ")
-      : esc(t("mods.requires-none"));
+    const ids = (list) => (list || []).map((r) => `<code>${esc(r.id)} ${esc(r.version)}</code>`).join(" ");
+    const requires = e.requires?.length ? ids(e.requires) : esc(t("mods.requires-none"));
+    // Each module with the side it runs on; native ones are marked, they are not sandboxed.
+    const modules = (e.modules || [])
+      .map((m) => `<code>${esc(m.name)}</code> ${esc(t(`mods.module-${m.side}`))}${m.native ? ` ${tag(t("mods.module-native"), "warn")}` : ""}`)
+      .join("<br/>");
+    const p = e.provides || {};
+    const contents = [p.assets && "mods.has-assets", p.datapack && "mods.has-datapack", p.config && "mods.has-config"]
+      .filter(Boolean)
+      .map((key) => esc(t(key)))
+      .join(" · ");
     return `${row("mods.version", esc(e.version))}
 ${row("mods.api-version", esc(e.api))}
 ${row("mods.side-label", esc(t(`mods.side-${e.side}`)))}
 ${row("mods.code", esc(t(`mods.code-${e.code}`)))}
+${row("mods.modules", modules)}
+${row("mods.contents", contents)}
+${row("mods.client", e.side === "both" && e.client ? esc(t(`mods.client-${e.client}`)) : "")}
 ${row("mods.origin", esc(t(`mods.origin-${origin.kind}`)) + based)}
 ${row("mods.ai", esc(t(`mods.ai-${origin.ai}`)))}
 ${row("mods.vanilla", vanilla(e) ? esc(t("mods.vanilla-yes")) : "")}
 ${row("mods.requires", requires)}
+${row("mods.optional", ids(e.optional))}
+${row("mods.incompatible", ids(e.incompatible))}
 ${row("mods.updated", esc(date(e.updated)))}
 ${row("mods.size", esc(bytes(e.size)))}
 ${row("mods.license", esc(e.license))}
